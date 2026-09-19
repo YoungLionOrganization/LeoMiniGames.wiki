@@ -1,0 +1,26 @@
+### LeoMiniGames v0.7.0
+
+- [Home](Home)
+- [Languages](Languages)
+- [English](EN-Home)
+- [Türkçe](TR-Home)
+- [Azərbaycanca](AZ-Home)
+
+### Canonical reference
+- [Getting Started](EN-Getting-Started)
+- [User Guide](EN-User-Guide)
+- [Architecture](EN-Architecture)
+- [Content System](EN-Content-System)
+- [Developer Guide](EN-Developer-Guide)
+- [RCC Package Format](EN-RCC-Package-Format)
+- [Host Services](EN-Host-Services)
+- [Theme System](EN-Theme-System)
+- [Localization](EN-Localization)
+- [Save / Settings / Lifecycle](EN-Save-Settings-Lifecycle)
+- [Audio / Haptics / Input](EN-Audio-Haptics-Input)
+- [Trust & Security](EN-Publisher-Trust-Security)
+- [Developer Lab](EN-Developer-Lab)
+- [Building & Releases](EN-Building-Releases)
+- [Compatibility](EN-Compatibility)
+- [Troubleshooting](EN-Troubleshooting)
+- [Contributing](EN-Contributing)
