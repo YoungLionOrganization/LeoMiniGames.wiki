@@ -1,5 +1,17 @@
 # 패키지 및 SDK — LeoMiniGames v0.7.0
 
+> **한국어 · LeoMiniGames v0.7.0 · runtime supported**
+
+이 페이지는 LeoMiniGames v0.7.0의 Package & SDK을 자세히 설명합니다. 사용자, 개발자, 퍼블리셔, 유지보수자를 위한 실전 단계와 정확한 runtime/패키지 규칙을 함께 제공합니다.
+
+**이 언어는 v0.7.0 애플리케이션에서 지원됩니다.**
+
+v0.7.0의 핵심 원칙은 지원되는 legacy 콘텐츠를 깨뜨리지 않으면서 새 콘텐츠에서 scoped host services, capability negotiation, 명시적 검증을 사용하는 것입니다.
+
+변경을 완료하기 전에 runtime 동작, resources, localization, persistence, lifecycle, input, audio 및 관련 desktop/mobile packaging 경로를 검증해야 합니다.
+
+## 범위와 목적
+
 > **한국어 · v0.7.0 core documentation**
 
 일반 다운로드 게임/mod는 rcc-v1 형식을 유지합니다. Modern package는 표준 resource prefix와 선택적 v0.7 metadata를 사용하며 manifest가 스스로 Verified, Official, Native/L3 권한을 부여할 수 없습니다.
@@ -25,4 +37,100 @@
 - [아키텍처](KO-Architecture)
 - [신뢰 및 보안](KO-Trust-Security)
 
-> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.
+<!-- LMG-WIKI-EXPANDED-V3 -->
+
+## 실전 작업 흐름
+
+1. Create Main.qml, manifest.json, assets and optional i18n/sfx files.
+2. Use safe relative entry paths.
+3. Compile with rcc -binary.
+4. Inspect the package namespace and manifest before installation.
+5. Test a clean install, update, rollback and removal path.
+
+## 정확한 v0.7.0 계약
+
+RCC v1 package layout, manifest metadata, optional modern fields, resource namespace and SDK-facing authoring rules.
+
+- The package format remains rcc-v1 for compatibility.
+- Canonical internal RCC prefix is /; host mount becomes /mods/<id>.
+- Legacy /mods/<id> prefixes are accepted only when fully namespace-contained.
+- Modern fields include api_version, required_capabilities and optional save/settings/i18n metadata.
+- schemas/plugin-manifest.schema.json is the machine-readable manifest schema.
+
+
+### Runtime invariants
+
+| Area | v0.7.0 invariant |
+| --- | --- |
+| Package compatibility | Supported v0.5/v0.6 RCC packages are not rejected merely for missing v0.7 metadata. |
+| Modern package API | `api_version` / `required_capabilities` participate in negotiation; unknown hard requirements produce a readable incompatibility result. |
+| RCC mount | Canonical internal prefix `/` is mounted below `qrc:/mods/<id>/`; legacy `/mods/<id>` is compatibility-only and namespace-contained. |
+| External QML | Runs in a separate `QQmlEngine` with game-scoped service facades. This is privilege reduction, not a process sandbox. |
+| Persistence | `GameSave` handles game state; `GameSettings` handles preferences; lifecycle background/close paths are durability boundaries. |
+| Theme / i18n | Games should consume host theme/i18n services. Missing translations use deterministic fallback; theme changes should propagate through bindings. |
+| Trust | `official`, `verified`, `native` or `plugin_level` values inside `manifest.json` cannot create authoritative trust. |
+| Native/L3 | Separate reviewed path; not automatically allowed by license, manifest or source availability. |
+| Optional hardware/backend | Audio/haptics capability failure must be non-fatal. |
+| QA | Static validation and CI build success do not equal real-device verification. |
+
+
+```text
+RCC internal prefix: /
+manifest.json
+Main.qml
+assets/
+i18n/
+sfx/
+
+Runtime mount:
+qrc:/mods/<id>/manifest.json
+qrc:/mods/<id>/Main.qml
+```
+
+```bash
+rcc -binary mod.qrc -o <id>-<version>.rcc
+```
+
+
+## 호환성과 실패 사례
+
+- Never bake unrelated host namespaces such as /themes into a game RCC.
+- Do not reinterpret legacy generic capabilities as hard v0.7 requirements.
+- Do not treat plugin_level in the manifest as trust evidence.
+
+### Practical release gates
+
+- The package/application must parse and load without QML syntax, missing-resource or invalid-property errors.
+- A state-changing action must survive `save -> disk -> reload -> restore` when that state is documented as persistent.
+- Runtime language changes must not leave stale fallback text, placeholder mismatches or clipped critical controls.
+- Theme changes must not modify gameplay rules or require private application QML imports.
+- Audio/haptics failures must degrade gracefully; they must not crash the game or block gameplay.
+- Background/foreground and immediate close after an important transaction must not lose committed progress.
+- Desktop input and mobile touch/swipe/drag paths must remain usable; safe areas and high-DPI layouts must be checked.
+- Old supported RCC packages must remain loadable through compatibility adapters unless they relied on unsupported/private host internals.
+
+## 릴리스 체크리스트
+
+- [ ] v0.7.0 version scope is stated.
+- [ ] Package/runtime identity and entry point are valid.
+- [ ] QRC/RCC resources exist at the paths referenced by QML/manifest.
+- [ ] User-visible strings use the localization system and placeholders are preserved.
+- [ ] Persistent fields have both write and restore paths.
+- [ ] Lifecycle/background/close persistence was exercised.
+- [ ] Theme aliases and runtime theme switching were checked.
+- [ ] Audio/haptics capability failure is safe.
+- [ ] Mouse/keyboard and touch/mobile controls were reviewed where applicable.
+- [ ] Publisher/trust claims come from authoritative metadata, not local manifest text.
+- [ ] Static validator results are not presented as physical-device verification.
+
+## Canonical repository references
+
+- [`docs/PLUGIN_FORMAT.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/PLUGIN_FORMAT.md)
+- [`schemas/plugin-manifest.schema.json`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/schemas/plugin-manifest.schema.json)
+- [`mod-sdk/README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/mod-sdk/README.md)
+
+> API 이름, manifest key, file format, trust semantics의 정규 정의는 repository source입니다. 번역과 source가 충돌하면 source contract가 우선합니다.
+
+## 관련 페이지
+
+[Home](KO-Home) · [Getting Started](KO-Getting-Started) · [User Guide](KO-User-Guide) · [Architecture](KO-Architecture) · [Content System](KO-Content-System) · [Developer Guide](KO-Developer-Guide) · [Package & SDK](KO-Package-SDK) · [Host Services](KO-Host-Services) · [Plugin Levels](KO-Plugin-Levels) · [Theme & Localization](KO-Theme-Localization) · [Localization](KO-Localization) · [Save & Lifecycle](KO-Save-Lifecycle) · [Save System](KO-Save-System) · [Publisher Trust & Security](KO-Trust-Security) · [Security Model](KO-Security-Model) · [Build & Troubleshooting](KO-Build-Troubleshooting) · [Testing & QA](KO-Testing-QA) · [Licensing & Publishing](KO-Licensing-Publishing) · [FAQ](KO-FAQ) · [Version 0.7.0](KO-Version-0.7.0)

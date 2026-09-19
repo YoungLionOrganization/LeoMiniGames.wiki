@@ -1,0 +1,94 @@
+# Plugin Levels — Italiano — LeoMiniGames v0.7.0
+
+> **Italiano · LeoMiniGames v0.7.0 · runtime supported**
+
+Questa pagina documenta in dettaglio Plugin Levels per LeoMiniGames v0.7.0. Combina passaggi pratici per utenti, sviluppatori, publisher e maintainer con le regole esatte di runtime e pacchetto.
+
+**Questa lingua è supportata dall’applicazione v0.7.0.**
+
+La regola principale di v0.7.0 è preservare i contenuti legacy supportati mentre i nuovi contenuti adottano servizi host con scope, capability negotiation e validazione esplicita.
+
+Prima di considerare completa una modifica occorre verificare comportamento runtime, risorse, localizzazione, persistenza, lifecycle, input, audio e relativo percorso di packaging desktop/mobile.
+
+## Ambito e scopo
+
+Practical capability scope for Level 1 legacy/basic RCC, Level 2 modern RCC and reviewed Level 3 native extensions.
+
+<!-- LMG-WIKI-EXPANDED-V3 -->
+
+## Flusso di lavoro pratico
+
+1. Start at Level 1/2 unless a concrete native requirement exists.
+2. Profile the actual bottleneck before requesting higher privilege.
+3. Use data-driven/chunked architecture for larger Level 2 games.
+4. For Level 3, prepare dependency, ABI, hash and review evidence.
+
+## Contratto esatto v0.7.0
+
+Practical capability scope for Level 1 legacy/basic RCC, Level 2 modern RCC and reviewed Level 3 native extensions.
+
+- Level 1 fits small self-contained QML/JS games and does not get arbitrary native code.
+- Level 2 remains RCC/QML/JS but uses modern LeoMiniGames services.
+- Match-3, tower defense, deck builders, roguelites, visual novels and management games fit Level 2 well.
+- Large heavy simulation or native libraries may justify Level 3 after review.
+- Level 3 still does not mean unrestricted OS/process/filesystem access.
+
+
+### Runtime invariants
+
+| Area | v0.7.0 invariant |
+| --- | --- |
+| Package compatibility | Supported v0.5/v0.6 RCC packages are not rejected merely for missing v0.7 metadata. |
+| Modern package API | `api_version` / `required_capabilities` participate in negotiation; unknown hard requirements produce a readable incompatibility result. |
+| RCC mount | Canonical internal prefix `/` is mounted below `qrc:/mods/<id>/`; legacy `/mods/<id>` is compatibility-only and namespace-contained. |
+| External QML | Runs in a separate `QQmlEngine` with game-scoped service facades. This is privilege reduction, not a process sandbox. |
+| Persistence | `GameSave` handles game state; `GameSettings` handles preferences; lifecycle background/close paths are durability boundaries. |
+| Theme / i18n | Games should consume host theme/i18n services. Missing translations use deterministic fallback; theme changes should propagate through bindings. |
+| Trust | `official`, `verified`, `native` or `plugin_level` values inside `manifest.json` cannot create authoritative trust. |
+| Native/L3 | Separate reviewed path; not automatically allowed by license, manifest or source availability. |
+| Optional hardware/backend | Audio/haptics capability failure must be non-fatal. |
+| QA | Static validation and CI build success do not equal real-device verification. |
+
+
+
+
+## Compatibilità e casi di errore
+
+- Do not use Level 3 as a marketing badge.
+- Do not infer trust from source availability or license choice.
+- Do not claim arbitrary native access even for reviewed packages.
+
+### Practical release gates
+
+- The package/application must parse and load without QML syntax, missing-resource or invalid-property errors.
+- A state-changing action must survive `save -> disk -> reload -> restore` when that state is documented as persistent.
+- Runtime language changes must not leave stale fallback text, placeholder mismatches or clipped critical controls.
+- Theme changes must not modify gameplay rules or require private application QML imports.
+- Audio/haptics failures must degrade gracefully; they must not crash the game or block gameplay.
+- Background/foreground and immediate close after an important transaction must not lose committed progress.
+- Desktop input and mobile touch/swipe/drag paths must remain usable; safe areas and high-DPI layouts must be checked.
+- Old supported RCC packages must remain loadable through compatibility adapters unless they relied on unsupported/private host internals.
+
+## Checklist di rilascio
+
+- [ ] v0.7.0 version scope is stated.
+- [ ] Package/runtime identity and entry point are valid.
+- [ ] QRC/RCC resources exist at the paths referenced by QML/manifest.
+- [ ] User-visible strings use the localization system and placeholders are preserved.
+- [ ] Persistent fields have both write and restore paths.
+- [ ] Lifecycle/background/close persistence was exercised.
+- [ ] Theme aliases and runtime theme switching were checked.
+- [ ] Audio/haptics capability failure is safe.
+- [ ] Mouse/keyboard and touch/mobile controls were reviewed where applicable.
+- [ ] Publisher/trust claims come from authoritative metadata, not local manifest text.
+- [ ] Static validator results are not presented as physical-device verification.
+
+## Canonical repository references
+
+- [`docs/PLUGIN_LEVELS.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/PLUGIN_LEVELS.md)
+
+> Nomi API, chiavi manifest, formati file e semantica di trust sono canonici nel codice sorgente del repository. In caso di conflitto prevale il contratto sorgente.
+
+## Pagine correlate
+
+[Home](IT-Home) · [Getting Started](IT-Getting-Started) · [User Guide](IT-User-Guide) · [Architecture](IT-Architecture) · [Content System](IT-Content-System) · [Developer Guide](IT-Developer-Guide) · [Package & SDK](IT-Package-SDK) · [Host Services](IT-Host-Services) · [Plugin Levels](IT-Plugin-Levels) · [Theme & Localization](IT-Theme-Localization) · [Localization](IT-Localization) · [Save & Lifecycle](IT-Save-Lifecycle) · [Save System](IT-Save-System) · [Publisher Trust & Security](IT-Trust-Security) · [Security Model](IT-Security-Model) · [Build & Troubleshooting](IT-Build-Troubleshooting) · [Testing & QA](IT-Testing-QA) · [Licensing & Publishing](IT-Licensing-Publishing) · [FAQ](IT-FAQ) · [Version 0.7.0](IT-Version-0.7.0)

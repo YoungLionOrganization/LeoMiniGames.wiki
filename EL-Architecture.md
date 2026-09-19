@@ -1,5 +1,17 @@
 # Αρχιτεκτονική — LeoMiniGames v0.7.0
 
+> **Ελληνικά · LeoMiniGames v0.7.0 · runtime supported**
+
+Αυτή η σελίδα τεκμηριώνει αναλυτικά το Architecture για το LeoMiniGames v0.7.0. Συνδυάζει πρακτικά βήματα για χρήστες, προγραμματιστές, publishers και maintainers με τους ακριβείς κανόνες runtime και πακέτων.
+
+**Αυτή η γλώσσα υποστηρίζεται από την εφαρμογή v0.7.0.**
+
+Ο βασικός κανόνας της v0.7.0 είναι η διατήρηση του υποστηριζόμενου legacy περιεχομένου και η χρήση scoped host services, capability negotiation και ρητής επικύρωσης για νέο περιεχόμενο.
+
+Πριν θεωρηθεί ολοκληρωμένη μια αλλαγή, πρέπει να ελεγχθούν runtime συμπεριφορά, πόροι, localization, persistence, lifecycle, input, audio και η σχετική διαδρομή packaging desktop/mobile.
+
+## Εύρος και σκοπός
+
 > **Ελληνικά · v0.7.0 core documentation**
 
 Η αρχιτεκτονική v0.7.0 διαχωρίζει shell, Game Host, εξωτερικό QML runtime και game-scoped host services. Η συμβατότητα διατηρείται με adapters και package negotiation αντί για απεριόριστη πρόσβαση host.
@@ -24,4 +36,84 @@
 - [Πακέτα και SDK](EL-Package-SDK)
 - [Εμπιστοσύνη και ασφάλεια](EL-Trust-Security)
 
-> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.
+<!-- LMG-WIKI-EXPANDED-V3 -->
+
+## Πρακτική ροή εργασίας
+
+1. Package is discovered and metadata is parsed.
+2. RCC identity, entry and namespace are validated before activation.
+3. The host constructs game-scoped services.
+4. External QML engine loads the entry point.
+5. Lifecycle/input/audio/save services remain host-controlled.
+
+## Ακριβής σύμβαση v0.7.0
+
+Separation of shell, Game Host, external QML engine, scoped game services, package management and trust boundaries.
+
+- The shell owns UI, package installation, trusted metadata and global settings.
+- External QML executes in a separate QQmlEngine and receives game-scoped facades.
+- Modern packages negotiate API/capabilities; legacy v0.5/v0.6 packages use compatibility adapters.
+- RCC resources are mounted under qrc:/mods/<id>/.
+- Themes are data-driven packages and do not become game plugins.
+
+
+### Runtime invariants
+
+| Area | v0.7.0 invariant |
+| --- | --- |
+| Package compatibility | Supported v0.5/v0.6 RCC packages are not rejected merely for missing v0.7 metadata. |
+| Modern package API | `api_version` / `required_capabilities` participate in negotiation; unknown hard requirements produce a readable incompatibility result. |
+| RCC mount | Canonical internal prefix `/` is mounted below `qrc:/mods/<id>/`; legacy `/mods/<id>` is compatibility-only and namespace-contained. |
+| External QML | Runs in a separate `QQmlEngine` with game-scoped service facades. This is privilege reduction, not a process sandbox. |
+| Persistence | `GameSave` handles game state; `GameSettings` handles preferences; lifecycle background/close paths are durability boundaries. |
+| Theme / i18n | Games should consume host theme/i18n services. Missing translations use deterministic fallback; theme changes should propagate through bindings. |
+| Trust | `official`, `verified`, `native` or `plugin_level` values inside `manifest.json` cannot create authoritative trust. |
+| Native/L3 | Separate reviewed path; not automatically allowed by license, manifest or source availability. |
+| Optional hardware/backend | Audio/haptics capability failure must be non-fatal. |
+| QA | Static validation and CI build success do not equal real-device verification. |
+
+
+
+
+## Συμβατότητα και περιπτώσεις αποτυχίας
+
+- A separate QQmlEngine reduces privilege but is not a process sandbox.
+- Backward compatibility must not restore raw host-global privilege.
+- Self-declared manifest trust must never become authoritative publisher trust.
+
+### Practical release gates
+
+- The package/application must parse and load without QML syntax, missing-resource or invalid-property errors.
+- A state-changing action must survive `save -> disk -> reload -> restore` when that state is documented as persistent.
+- Runtime language changes must not leave stale fallback text, placeholder mismatches or clipped critical controls.
+- Theme changes must not modify gameplay rules or require private application QML imports.
+- Audio/haptics failures must degrade gracefully; they must not crash the game or block gameplay.
+- Background/foreground and immediate close after an important transaction must not lose committed progress.
+- Desktop input and mobile touch/swipe/drag paths must remain usable; safe areas and high-DPI layouts must be checked.
+- Old supported RCC packages must remain loadable through compatibility adapters unless they relied on unsupported/private host internals.
+
+## Λίστα ελέγχου έκδοσης
+
+- [ ] v0.7.0 version scope is stated.
+- [ ] Package/runtime identity and entry point are valid.
+- [ ] QRC/RCC resources exist at the paths referenced by QML/manifest.
+- [ ] User-visible strings use the localization system and placeholders are preserved.
+- [ ] Persistent fields have both write and restore paths.
+- [ ] Lifecycle/background/close persistence was exercised.
+- [ ] Theme aliases and runtime theme switching were checked.
+- [ ] Audio/haptics capability failure is safe.
+- [ ] Mouse/keyboard and touch/mobile controls were reviewed where applicable.
+- [ ] Publisher/trust claims come from authoritative metadata, not local manifest text.
+- [ ] Static validator results are not presented as physical-device verification.
+
+## Canonical repository references
+
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
+- [`SECURITY.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/SECURITY.md)
+- [`COMPATIBILITY_REPORT.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/COMPATIBILITY_REPORT.md)
+
+> Τα ονόματα API, τα manifest keys, τα file formats και η trust semantics ορίζονται κανονικά στον source του repository. Σε σύγκρουση υπερισχύει το source contract.
+
+## Σχετικές σελίδες
+
+[Home](EL-Home) · [Getting Started](EL-Getting-Started) · [User Guide](EL-User-Guide) · [Architecture](EL-Architecture) · [Content System](EL-Content-System) · [Developer Guide](EL-Developer-Guide) · [Package & SDK](EL-Package-SDK) · [Host Services](EL-Host-Services) · [Plugin Levels](EL-Plugin-Levels) · [Theme & Localization](EL-Theme-Localization) · [Localization](EL-Localization) · [Save & Lifecycle](EL-Save-Lifecycle) · [Save System](EL-Save-System) · [Publisher Trust & Security](EL-Trust-Security) · [Security Model](EL-Security-Model) · [Build & Troubleshooting](EL-Build-Troubleshooting) · [Testing & QA](EL-Testing-QA) · [Licensing & Publishing](EL-Licensing-Publishing) · [FAQ](EL-FAQ) · [Version 0.7.0](EL-Version-0.7.0)

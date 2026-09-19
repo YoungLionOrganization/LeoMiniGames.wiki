@@ -1,0 +1,95 @@
+# Getting Started — Română — LeoMiniGames v0.7.0
+
+> **Română · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+
+Această pagină documentează în detaliu Getting Started pentru LeoMiniGames v0.7.0 și combină pași practici cu regulile exacte de runtime și pachete.
+
+**Documentația este completă în această limbă, dar suportul lingvistic al aplicației este planificat și nu este declarat pentru v0.7.0.**
+
+Principiul principal este păstrarea conținutului legacy suportat, iar conținutul nou să folosească scoped host services, capability negotiation și validare explicită.
+
+Înainte ca o modificare să fie considerată completă, verificați comportamentul runtime, resursele, localizarea, persistence, lifecycle, input, audio și calea relevantă de packaging desktop/mobile.
+
+## Domeniu și scop
+
+Installation, first run, library navigation, offline built-ins, market content, settings and the minimum developer entry path.
+
+<!-- LMG-WIKI-EXPANDED-V3 -->
+
+## Flux de lucru practic
+
+1. Install or run the correct platform artifact.
+2. Open the Library and verify built-in games load.
+3. Set language, sound and animation preferences.
+4. For external content, use the reviewed catalog or Developer Lab rather than copying files into arbitrary host paths.
+5. If developing a package, build an RCC with rcc -binary and validate manifest/resources before mounting.
+
+## Contract exact v0.7.0
+
+Installation, first run, library navigation, offline built-ins, market content, settings and the minimum developer entry path.
+
+- LeoMiniGames is a Qt 6 / Qt Quick modular launcher and game runtime.
+- Built-in games are compiled plugins; downloaded games/mods are normally RCC/QML packages.
+- Windows, Linux, Android, iOS and macOS are target platforms, but CI coverage is not the same as physical-device verification.
+- New package developers should start from mod-sdk/ExampleModernMod; legacy compatibility examples remain available.
+
+
+### Runtime invariants
+
+| Area | v0.7.0 invariant |
+| --- | --- |
+| Package compatibility | Supported v0.5/v0.6 RCC packages are not rejected merely for missing v0.7 metadata. |
+| Modern package API | `api_version` / `required_capabilities` participate in negotiation; unknown hard requirements produce a readable incompatibility result. |
+| RCC mount | Canonical internal prefix `/` is mounted below `qrc:/mods/<id>/`; legacy `/mods/<id>` is compatibility-only and namespace-contained. |
+| External QML | Runs in a separate `QQmlEngine` with game-scoped service facades. This is privilege reduction, not a process sandbox. |
+| Persistence | `GameSave` handles game state; `GameSettings` handles preferences; lifecycle background/close paths are durability boundaries. |
+| Theme / i18n | Games should consume host theme/i18n services. Missing translations use deterministic fallback; theme changes should propagate through bindings. |
+| Trust | `official`, `verified`, `native` or `plugin_level` values inside `manifest.json` cannot create authoritative trust. |
+| Native/L3 | Separate reviewed path; not automatically allowed by license, manifest or source availability. |
+| Optional hardware/backend | Audio/haptics capability failure must be non-fatal. |
+| QA | Static validation and CI build success do not equal real-device verification. |
+
+
+
+
+## Compatibilitate și cazuri de eroare
+
+- A package that builds can still fail at QML runtime.
+- Qt Multimedia may be unavailable; audio failure must remain non-fatal.
+- Mobile requires touch/safe-area/lifecycle verification in addition to desktop testing.
+
+### Practical release gates
+
+- The package/application must parse and load without QML syntax, missing-resource or invalid-property errors.
+- A state-changing action must survive `save -> disk -> reload -> restore` when that state is documented as persistent.
+- Runtime language changes must not leave stale fallback text, placeholder mismatches or clipped critical controls.
+- Theme changes must not modify gameplay rules or require private application QML imports.
+- Audio/haptics failures must degrade gracefully; they must not crash the game or block gameplay.
+- Background/foreground and immediate close after an important transaction must not lose committed progress.
+- Desktop input and mobile touch/swipe/drag paths must remain usable; safe areas and high-DPI layouts must be checked.
+- Old supported RCC packages must remain loadable through compatibility adapters unless they relied on unsupported/private host internals.
+
+## Listă de verificare pentru lansare
+
+- [ ] v0.7.0 version scope is stated.
+- [ ] Package/runtime identity and entry point are valid.
+- [ ] QRC/RCC resources exist at the paths referenced by QML/manifest.
+- [ ] User-visible strings use the localization system and placeholders are preserved.
+- [ ] Persistent fields have both write and restore paths.
+- [ ] Lifecycle/background/close persistence was exercised.
+- [ ] Theme aliases and runtime theme switching were checked.
+- [ ] Audio/haptics capability failure is safe.
+- [ ] Mouse/keyboard and touch/mobile controls were reviewed where applicable.
+- [ ] Publisher/trust claims come from authoritative metadata, not local manifest text.
+- [ ] Static validator results are not presented as physical-device verification.
+
+## Canonical repository references
+
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
+- [`docs/DEVELOPER_GUIDE.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/DEVELOPER_GUIDE.md)
+
+> Numele API, manifest keys, formatele de fișiere și trust semantics sunt canonice în repository source. În caz de conflict prevalează source contract.
+
+## Pagini asociate
+
+[Home](RO-Home) · [Getting Started](RO-Getting-Started) · [User Guide](RO-User-Guide) · [Architecture](RO-Architecture) · [Content System](RO-Content-System) · [Developer Guide](RO-Developer-Guide) · [Package & SDK](RO-Package-SDK) · [Host Services](RO-Host-Services) · [Plugin Levels](RO-Plugin-Levels) · [Theme & Localization](RO-Theme-Localization) · [Localization](RO-Localization) · [Save & Lifecycle](RO-Save-Lifecycle) · [Save System](RO-Save-System) · [Publisher Trust & Security](RO-Trust-Security) · [Security Model](RO-Security-Model) · [Build & Troubleshooting](RO-Build-Troubleshooting) · [Testing & QA](RO-Testing-QA) · [Licensing & Publishing](RO-Licensing-Publishing) · [FAQ](RO-FAQ) · [Version 0.7.0](RO-Version-0.7.0)

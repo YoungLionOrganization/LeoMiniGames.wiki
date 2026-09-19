@@ -1,0 +1,102 @@
+# Save System — Türkçe — LeoMiniGames v0.7.0
+
+> **Türkçe · LeoMiniGames v0.7.0 · runtime supported**
+
+Bu sayfa LeoMiniGames v0.7.0 için Save System konusunu ayrıntılı biçimde açıklar. Kullanıcı, geliştirici, yayıncı ve bakım yapan kişiler için pratik adımlar ile kesin çalışma zamanı/paket kurallarını birlikte verir.
+
+**Bu dil v0.7.0 uygulama çalışma zamanında desteklenmektedir.**
+
+v0.7.0’daki temel kural, desteklenen eski içeriği kırmadan yeni içeriği scoped host servislerine, capability negotiation modeline ve açık doğrulama kurallarına taşımaktır.
+
+Bir değişiklik tamamlanmış sayılmadan önce runtime davranışı, kaynaklar, yerelleştirme, kalıcılık, lifecycle, input, audio ve ilgili masaüstü/mobil paketleme yolu doğrulanmalıdır.
+
+## Kapsam ve amaç
+
+The .lmgsave binary contract, CBOR payload, SHA-256 integrity, QSaveFile atomic commit, backup behavior and schema migration chain.
+
+<!-- LMG-WIKI-EXPANDED-V3 -->
+
+## Pratik çalışma akışı
+
+1. Set game state in the GameSave working map.
+2. Call save(slot) or autosave at appropriate boundaries.
+3. On load, validate magic/namespace/header/hash before exposing state.
+4. Run ordered migrations when save schema is older.
+5. After restore/migration, compare restored gameplay state with the original expected state.
+
+## Kesin v0.7.0 sözleşmesi
+
+The .lmgsave binary contract, CBOR payload, SHA-256 integrity, QSaveFile atomic commit, backup behavior and schema migration chain.
+
+- Each game is sandboxed under saves/<gameId>/.
+- Slot names are restricted tokens.
+- .lmgsave contains magic, CBOR-header length, metadata header and a CBOR map payload.
+- The header records format version, game ID/version, save schema, UTC timestamp and SHA-256.
+- Before replacing a valid primary file, a backup is written; restoreBackup validates before copying.
+
+
+### Runtime invariants
+
+| Area | v0.7.0 invariant |
+| --- | --- |
+| Package compatibility | Supported v0.5/v0.6 RCC packages are not rejected merely for missing v0.7 metadata. |
+| Modern package API | `api_version` / `required_capabilities` participate in negotiation; unknown hard requirements produce a readable incompatibility result. |
+| RCC mount | Canonical internal prefix `/` is mounted below `qrc:/mods/<id>/`; legacy `/mods/<id>` is compatibility-only and namespace-contained. |
+| External QML | Runs in a separate `QQmlEngine` with game-scoped service facades. This is privilege reduction, not a process sandbox. |
+| Persistence | `GameSave` handles game state; `GameSettings` handles preferences; lifecycle background/close paths are durability boundaries. |
+| Theme / i18n | Games should consume host theme/i18n services. Missing translations use deterministic fallback; theme changes should propagate through bindings. |
+| Trust | `official`, `verified`, `native` or `plugin_level` values inside `manifest.json` cannot create authoritative trust. |
+| Native/L3 | Separate reviewed path; not automatically allowed by license, manifest or source availability. |
+| Optional hardware/backend | Audio/haptics capability failure must be non-fatal. |
+| QA | Static validation and CI build success do not equal real-device verification. |
+
+
+```text
+.lmgsave
+1. 8-byte LMGSAVE\0 magic
+2. 32-bit big-endian CBOR-header length
+3. CBOR header: format version, game ID/version, save schema, UTC timestamp, SHA-256
+4. CBOR map payload
+```
+
+
+## Uyumluluk ve hata durumları
+
+- Do not assume a successful set() call means data reached disk.
+- Do not bypass the game namespace.
+- Do not rewrite backup schema metadata during a raw restore.
+
+### Practical release gates
+
+- The package/application must parse and load without QML syntax, missing-resource or invalid-property errors.
+- A state-changing action must survive `save -> disk -> reload -> restore` when that state is documented as persistent.
+- Runtime language changes must not leave stale fallback text, placeholder mismatches or clipped critical controls.
+- Theme changes must not modify gameplay rules or require private application QML imports.
+- Audio/haptics failures must degrade gracefully; they must not crash the game or block gameplay.
+- Background/foreground and immediate close after an important transaction must not lose committed progress.
+- Desktop input and mobile touch/swipe/drag paths must remain usable; safe areas and high-DPI layouts must be checked.
+- Old supported RCC packages must remain loadable through compatibility adapters unless they relied on unsupported/private host internals.
+
+## Yayın kontrol listesi
+
+- [ ] v0.7.0 version scope is stated.
+- [ ] Package/runtime identity and entry point are valid.
+- [ ] QRC/RCC resources exist at the paths referenced by QML/manifest.
+- [ ] User-visible strings use the localization system and placeholders are preserved.
+- [ ] Persistent fields have both write and restore paths.
+- [ ] Lifecycle/background/close persistence was exercised.
+- [ ] Theme aliases and runtime theme switching were checked.
+- [ ] Audio/haptics capability failure is safe.
+- [ ] Mouse/keyboard and touch/mobile controls were reviewed where applicable.
+- [ ] Publisher/trust claims come from authoritative metadata, not local manifest text.
+- [ ] Static validator results are not presented as physical-device verification.
+
+## Canonical repository references
+
+- [`docs/SAVE_SYSTEM.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/SAVE_SYSTEM.md)
+
+> API adları, manifest anahtarları, dosya biçimleri ve güven semantiği için kaynak kod kanoniktir. Çeviri ile kaynak arasında uyuşmazlık varsa kaynak sözleşmesi geçerlidir.
+
+## İlgili sayfalar
+
+[Home](TR-Home) · [Getting Started](TR-Getting-Started) · [User Guide](TR-User-Guide) · [Architecture](TR-Architecture) · [Content System](TR-Content-System) · [Developer Guide](TR-Developer-Guide) · [Package & SDK](TR-Package-SDK) · [Host Services](TR-Host-Services) · [Plugin Levels](TR-Plugin-Levels) · [Theme & Localization](TR-Theme-Localization) · [Localization](TR-Localization) · [Save & Lifecycle](TR-Save-Lifecycle) · [Save System](TR-Save-System) · [Publisher Trust & Security](TR-Trust-Security) · [Security Model](TR-Security-Model) · [Build & Troubleshooting](TR-Build-Troubleshooting) · [Testing & QA](TR-Testing-QA) · [Licensing & Publishing](TR-Licensing-Publishing) · [FAQ](TR-FAQ) · [Version 0.7.0](TR-Version-0.7.0)
