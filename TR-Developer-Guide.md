@@ -1,31 +1,29 @@
-<!-- LMG-WIKI: v0.7.0 | locale=TR | page=Developer-Guide -->
-> **LeoMiniGames Wiki · v0.7.0** · [TR Home](TR-Home) · [Languages](Languages) · [v0.7.0](TR-Version-0.7.0)
+# Geliştirici Rehberi — LeoMiniGames v0.7.0
 
-# Geliştirici rehberi
+> **Türkçe · v0.7.0 core documentation**
 
-## Temel ilke
+Oyun/mod geliştiricileri ikinci bir save, tema, i18n, audio veya lifecycle sistemi kurmak yerine host servislerini kullanmalıdır. Legacy paketler çalışmaya devam eder; modern paketler API ve capability gereksinimleri bildirebilir.
 
-Host bir servisi zaten sağlıyorsa paket içinde ikinci bir tema/save/global settings sistemi kurma. LeoMiniGames ile entegrasyonun ana avantajı ortak servis katmanıdır.
+## v0.7.0 sözleşme sabitleri
 
-## Dış QML
+- **Legacy starter:** mod-sdk/ExampleHelloMod
+- **Modern starter:** mod-sdk/ExampleModernMod
+- **Private module:** do not import private LeoMiniGames QML module
+- **State:** `GameSave`
+- **Preferences:** `GameSettings`
+- **Statistics:** GameStats / Achievements
+- **Localization:** `GameI18n`
+- **Presentation:** GameTheme + semantic aliases
 
-- QtQuick / QtQuick.Controls ve public context servislerini kullan.
-- Private `LeoMiniGames` QML modülünü import etme.
-- Raw host path’lerine güvenme.
-- Audio/haptics gibi opsiyonel özellikleri fail-safe kullan.
-- Desktop + mobil input tasarla.
-- Safe area, küçük ekran, geniş desktop ve uzun çevirileri test et.
+## Kanonik teknik referanslar
 
-## Save
+- [`docs/DEVELOPER_GUIDE.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/DEVELOPER_GUIDE.md)
+- [`docs/PLUGIN_API.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/PLUGIN_API.md)
 
-Tercihler `GameSettings`, ilerleme `GameSave` ile tutulur. Önemli işlem sonrasında save et; background/close lifecycle sınırlarını ciddiye al.
+## İlgili temel sayfalar
 
-## i18n ve tema
+- [Paket ve SDK](TR-Package-SDK)
+- [Tema ve Yerelleştirme](TR-Theme-Localization)
+- [Kayıt ve Yaşam Döngüsü](TR-Save-Lifecycle)
 
-User-visible metinleri hardcode etme. `GameI18n` fallback zincirini kullan. Görsel değerlerde `GameTheme` semantik alias’larını tercih et.
-
-## Performans
-
-Her frame büyük JS hesapları, gereksiz Timer, görünmeyen animation, sürekli model rebuild ve aşırı effect kullanımından kaçın. Offline progression’ı toplu hesapla.
-
-Publish öncesi RCC path, manifest, assets, i18n, save, audio ve version tutarlılığını validator ile kontrol et.
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.

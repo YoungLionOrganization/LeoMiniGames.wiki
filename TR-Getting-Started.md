@@ -1,29 +1,26 @@
-<!-- LMG-WIKI: v0.7.0 | locale=TR | page=Getting-Started -->
-> **LeoMiniGames Wiki · v0.7.0** · [TR Home](TR-Home) · [Languages](Languages) · [v0.7.0](TR-Version-0.7.0)
+# Başlarken — LeoMiniGames v0.7.0
 
-# Başlangıç
+> **Türkçe · v0.7.0 core documentation**
 
-## Oyuncular için
+Bu sayfa yeni bir kullanıcıyı veya katkıcıyı depodan çalışan bir v0.7.0 ortamına götürür. Çalışma zamanı, derleme ve içerik paketi gereksinimleri birbirinden ayrılır; platform kurulumu oyun geliştirmeyle karışmaz.
 
-Platformuna uygun resmi build’i kur, LeoMiniGames’i aç ve Library’den dahili ya da kurulu bir oyun seç. Dahili oyunlar çevrimdışı çalışacak şekilde tasarlanmıştır. Katalog içeriği ağ bağlantısı varken indirilebilir.
+## v0.7.0 sözleşme sabitleri
 
-İlk açılışta dil, ses ve animasyon ayarlarını kontrol et. Ses backend’i yoksa oyun çökmemeli; Qt Multimedia opsiyoneldir.
+- **Application:** LeoMiniGames v0.7.0
+- **Platforms:** Windows · Linux · Android · iOS/iPadOS · macOS
+- **Minimum Qt API floor:** Qt 6.5+
+- **Local development:** Qt 6.11.1 supported
+- **Content:** built-ins · RCC games/mods · themes · reviewed Native/L3
 
-## Geliştiriciler için
+## Kanonik teknik referanslar
 
-Host uygulamasını derlemek için CMake 3.21+, C++20 toolchain ve Qt 6.5+ gerekir. RCC tabanlı oyun/mod geliştirmek için esas olarak QML/JavaScript kaynakları ve Qt `rcc` aracı gerekir.
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
+- [`docs/BUILDING.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/BUILDING.md)
 
-Yeni RCC paketlerinde dahili prefix `/` kullanılmalıdır. Host paketi `qrc:/mods/<id>/` altına mount eder.
+## İlgili temel sayfalar
 
-Örnek:
+- [Kullanıcı Rehberi](TR-User-Guide)
+- [Derleme ve Sorun Giderme](TR-Build-Troubleshooting)
+- [v0.7.0](TR-Version-0.7.0)
 
-```text
-my_game/
-  manifest.json
-  Main.qml
-  assets/
-  i18n/
-  mod.qrc
-```
-
-Local test için doğrudan kurulum veritabanını bozmak yerine Developer Lab kullan.
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.

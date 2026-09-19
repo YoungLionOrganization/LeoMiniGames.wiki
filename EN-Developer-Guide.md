@@ -1,39 +1,27 @@
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=Developer-Guide -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+# Developer Guide — LeoMiniGames v0.7.0
 
-# Developer guide
+> **English · v0.7.0 core documentation**
 
-## Design rule
+Game and mod authors should build on the host service layer instead of inventing second save, theme, localization, audio or lifecycle systems. Legacy packages remain valid, while modern packages can declare API and capability requirements.
 
-Prefer host services over parallel subsystems. A package should not create its own theme engine, save system or global settings store when the host already provides the capability.
+## v0.7.0 contract anchors
 
-## External QML rules
+- **Legacy starter:** mod-sdk/ExampleHelloMod
+- **Modern starter:** mod-sdk/ExampleModernMod
+- **Private module:** do not import private LeoMiniGames QML module
+- **State:** `GameSave`
+- **Preferences:** `GameSettings`
+- **Statistics:** GameStats / Achievements
+- **Localization:** `GameI18n`
+- **Presentation:** GameTheme + semantic aliases
 
-- Use QtQuick / QtQuick.Controls and public context services.
-- Do not import the private `LeoMiniGames` QML module.
-- Do not assume raw application paths are available.
-- Treat optional services such as audio/haptics as capability-dependent and failure-safe.
-- Design for mouse/keyboard **and** touch where the genre requires it.
-- Keep layout responsive and safe-area aware.
+## Canonical technical references
 
-## Persistence
+- [`docs/DEVELOPER_GUIDE.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/DEVELOPER_GUIDE.md)
+- [`docs/PLUGIN_API.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/PLUGIN_API.md)
 
-Use `GameSettings` for preferences and `GameSave` for progress. Save important actions, autosave appropriately, and respond to lifecycle save/background/close paths. If deterministic continuation matters, save `GameRandom.state`.
+## Related core pages
 
-## Localization
-
-Use `GameI18n.text(key, fallback)`. Do not hardcode user-visible text in QML when the string belongs in localization data. Test long translations and runtime locale changes.
-
-## Theming
-
-Use `GameTheme` semantic values and aliases. Avoid hardcoded presentation values when an alias exists. Gameplay-semantic colors may remain explicit when they are part of game rules rather than shell styling.
-
-## Performance
-
-Avoid unbounded object creation, high-frequency timers for large simulations, invisible animations, full-model rebuilds and expensive effects on low/mid-range Android devices. Aggregate offline progression in local variables and publish a final state to QML.
-
-## Before publishing
-
-Validate package layout, manifest/schema, QRC aliases, assets, i18n parity, save fields, audio references and version consistency. Then test actual runtime behavior on the platforms you claim to support.
-
-Next: [Host Services](EN-Host-Services), [Developer Lab](EN-Developer-Lab).
+- [Package & SDK](EN-Package-SDK)
+- [Themes & Localization](EN-Theme-Localization)
+- [Save & Lifecycle](EN-Save-Lifecycle)

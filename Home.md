@@ -1,55 +1,65 @@
 # LeoMiniGames Wiki
 
-> **Documentation target: LeoMiniGames v0.7.0**  
-> This wiki documents the v0.7.0 compatibility-first runtime, SDK, package, theme, localization, save, publisher-trust and release model.
+> **Documentation target: LeoMiniGames v0.7.0**
 
-LeoMiniGames supports many application locales and the wiki is designed to grow without duplicating its information architecture. **English is the canonical documentation language.** Complete translations may be added independently; missing localized pages must fall back to English instead of containing machine-generated filler.
+LeoMiniGames is a modular, cross-platform Qt 6 / Qt Quick mini-game launcher, runtime and content ecosystem. Choose a language below. The 23 locales currently present in the v0.7.0 application resources have a complete core wiki set. Additional languages are registered only as **planned** and are not falsely presented as current runtime support.
 
-## Choose a language
+## Start here
 
-| Language | Wiki | Coverage |
-|---|---|---|
-| English | [Open](EN-Home) | Canonical / complete |
-| Türkçe | [Aç](TR-Home) | Complete |
-| Azərbaycanca | [Aç](AZ-Home) | Core path |
-| العربية | [Open](AR-Home) | Landing page + English fallback |
-| Deutsch | [Open](DE-Home) | Landing page + English fallback |
-| Ελληνικά | [Open](EL-Home) | Landing page + English fallback |
-| Español | [Open](ES-Home) | Landing page + English fallback |
-| فارسی | [Open](FA-Home) | Landing page + English fallback |
-| Français | [Open](FR-Home) | Landing page + English fallback |
-| हिन्दी | [Open](HI-Home) | Landing page + English fallback |
-| Bahasa Indonesia | [Open](ID-Home) | Landing page + English fallback |
-| Italiano | [Open](IT-Home) | Landing page + English fallback |
-| 日本語 | [Open](JA-Home) | Landing page + English fallback |
-| 한국어 | [Open](KO-Home) | Landing page + English fallback |
-| Nederlands | [Open](NL-Home) | Landing page + English fallback |
-| Polski | [Open](PL-Home) | Landing page + English fallback |
-| Português | [Open](PT-Home) | Landing page + English fallback |
-| Русский | [Open](RU-Home) | Landing page + English fallback |
-| Svenska | [Open](SV-Home) | Landing page + English fallback |
-| Українська | [Open](UK-Home) | Landing page + English fallback |
-| Tiếng Việt | [Open](VI-Home) | Landing page + English fallback |
-| 简体中文 | [Open](ZH-CN-Home) | Landing page + English fallback |
-| 繁體中文 | [Open](ZH-TW-Home) | Landing page + English fallback |
+- [Documentation map](Documentation-Map)
+- [Languages and coverage](Languages)
+- [Language expansion policy](Language-Expansion-Policy)
+- [Glossary](Glossary)
+- [Translation guide](Translation-Guide)
+- [Wiki maintenance](Wiki-Maintenance)
+- [Support and reporting](Support-and-Reporting)
 
-## What is documented
+## Languages
 
-- installing and using LeoMiniGames;
-- the v0.7.0 architecture and compatibility model;
-- built-in games, RCC games/mods, themes and trusted native/L3 content;
-- RCC package layout and manifest expectations;
-- host services such as `GameTheme`, `GameI18n`, `GameSave`, `GameAudio`, `GameInput` and lifecycle;
-- theme aliases and Theme Market boundaries;
-- localization and fallback rules;
-- save/settings separation and lifecycle durability;
-- publisher verification and security boundaries;
-- Developer Lab and package diagnostics;
-- building and release artifacts for Windows, Linux, Android, iOS and macOS;
-- troubleshooting, migration and contribution rules.
+| Language | App locale | Runtime status | Wiki status |
+|---|---:|---|---|
+| [العربية](AR-Home) | `ar` | v0.7.0 app locale | ✅ core complete |
+| [Azərbaycanca](AZ-Home) | `az` | v0.7.0 app locale | ✅ core complete |
+| [Deutsch](DE-Home) | `de` | v0.7.0 app locale | ✅ core complete |
+| [Ελληνικά](EL-Home) | `el` | v0.7.0 app locale | ✅ core complete |
+| [English](EN-Home) | `en` | v0.7.0 app locale | ✅ core complete |
+| [Español](ES-Home) | `es` | v0.7.0 app locale | ✅ core complete |
+| [فارسی](FA-Home) | `fa` | v0.7.0 app locale | ✅ core complete |
+| [Français](FR-Home) | `fr` | v0.7.0 app locale | ✅ core complete |
+| [हिन्दी](HI-Home) | `hi` | v0.7.0 app locale | ✅ core complete |
+| [Bahasa Indonesia](ID-Home) | `id` | v0.7.0 app locale | ✅ core complete |
+| [Italiano](IT-Home) | `it` | v0.7.0 app locale | ✅ core complete |
+| [日本語](JA-Home) | `ja` | v0.7.0 app locale | ✅ core complete |
+| [한국어](KO-Home) | `ko` | v0.7.0 app locale | ✅ core complete |
+| [Nederlands](NL-Home) | `nl` | v0.7.0 app locale | ✅ core complete |
+| [Polski](PL-Home) | `pl` | v0.7.0 app locale | ✅ core complete |
+| [Português](PT-Home) | `pt` | v0.7.0 app locale | ✅ core complete |
+| [Русский](RU-Home) | `ru` | v0.7.0 app locale | ✅ core complete |
+| [Svenska](SV-Home) | `sv` | v0.7.0 app locale | ✅ core complete |
+| [Türkçe](TR-Home) | `tr` | v0.7.0 app locale | ✅ core complete |
+| [Українська](UK-Home) | `uk` | v0.7.0 app locale | ✅ core complete |
+| [Tiếng Việt](VI-Home) | `vi` | v0.7.0 app locale | ✅ core complete |
+| [简体中文](ZH-CN-Home) | `zh_cn` | v0.7.0 app locale | ✅ core complete |
+| [繁體中文](ZH-TW-Home) | `zh_tw` | v0.7.0 app locale | ✅ core complete |
+| [Български](BG-Home) | `bg` | future candidate | 🧭 planned |
+| [Čeština](CS-Home) | `cs` | future candidate | 🧭 planned |
+| [Dansk](DA-Home) | `da` | future candidate | 🧭 planned |
+| [Suomi](FI-Home) | `fi` | future candidate | 🧭 planned |
+| [עברית](HE-Home) | `he` | future candidate | 🧭 planned |
+| [Magyar](HU-Home) | `hu` | future candidate | 🧭 planned |
+| [ქართული](KA-Home) | `ka` | future candidate | 🧭 planned |
+| [Қазақша](KK-Home) | `kk` | future candidate | 🧭 planned |
+| [Bahasa Melayu](MS-Home) | `ms` | future candidate | 🧭 planned |
+| [Norsk bokmål](NB-Home) | `nb` | future candidate | 🧭 planned |
+| [Română](RO-Home) | `ro` | future candidate | 🧭 planned |
+| [Slovenčina](SK-Home) | `sk` | future candidate | 🧭 planned |
+| [Српски](SR-Home) | `sr` | future candidate | 🧭 planned |
+| [ไทย](TH-Home) | `th` | future candidate | 🧭 planned |
+| [Oʻzbekcha](UZ-Home) | `uz` | future candidate | 🧭 planned |
+| [বাংলা](BN-Home) | `bn` | future candidate | 🧭 planned |
+| [اردو](UR-Home) | `ur` | future candidate | 🧭 planned |
+| [Filipino](FIL-Home) | `fil` | future candidate | 🧭 planned |
 
-## Version policy
+## Canonical technical reference
 
-This wiki is version-labelled for **v0.7.0**. Pages describe v0.7.0 unless they explicitly mark a legacy v0.5/v0.6 compatibility path. When a future release changes a contract, update the canonical English page first, then track translation parity in [Languages](Languages).
-
-> Repository README files, schema files and SDK source remain the final technical authority if a future code change conflicts with an older wiki paragraph.
+English is canonical for API/ABI/package/security details. Localized core pages link back to repository files and English reference pages so dozens of translations do not silently diverge from the actual v0.7.0 contract.

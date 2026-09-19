@@ -1,22 +1,25 @@
-<!-- LMG-WIKI: v0.7.0 | locale=TR | page=User-Guide -->
-> **LeoMiniGames Wiki · v0.7.0** · [TR Home](TR-Home) · [Languages](Languages) · [v0.7.0](TR-Version-0.7.0)
+# Kullanıcı Rehberi — LeoMiniGames v0.7.0
 
-# Kullanıcı rehberi
+> **Türkçe · v0.7.0 core documentation**
 
-## Library
+Bu rehber Library, kurulu içerikler, market paketleri, temalar, ayarlar ve çevrimdışı davranışı açıklar. Uygulama tercihleri ile kalıcı oyun durumunun farklı sistemler olduğu özellikle vurgulanır.
 
-Dahili oyunlarla market/katalogdan gelen dış paketler aynı arayüzde gösterilebilir; fakat çalışma modeli aynı değildir. Bir RCC paketinin kurulması onu native plugin yapmaz.
+## v0.7.0 sözleşme sabitleri
 
-## Ayarlar ve save
+- **Library:** built-in + installed external content
+- **Market:** catalog content is verified before activation
+- **Themes:** exactly one active theme; runtime fallback exists
+- **Settings:** application/game preferences are separate from gameplay saves
+- **Offline:** built-in games and installed packages can work without continuous network access when their own features allow it
 
-Uygulama tercihleri host ayarlarında tutulur. Oyun içi tercihleri `GameSettings`, ilerleme ve kalıcı oyun durumu `GameSave` yönetir. Level, coin, inventory, quest/world state gibi verileri normal ayara yazma.
+## Kanonik teknik referanslar
 
-## Temalar
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
 
-Aynı anda yalnız bir tema aktiftir. Tema görünümü yönetir; gameplay kurallarını değil.
+## İlgili temel sayfalar
 
-## Uyumluluk
+- [Başlarken](TR-Getting-Started)
+- [Tema ve Yerelleştirme](TR-Theme-Localization)
+- [Kayıt ve Yaşam Döngüsü](TR-Save-Lifecycle)
 
-v0.7.0 eski içerikleri sırf `api_version` alanı yok diye reddetmez. Ancak compatibility, eskiden erişilebilen özel/tehlikeli host iç yapılarının yeniden açılması anlamına gelmez.
-
-Sorun yaşarsan [Sorun Giderme](TR-Troubleshooting) sayfasını kullan.
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.

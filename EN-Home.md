@@ -1,31 +1,34 @@
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=Home -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+# Home — LeoMiniGames v0.7.0
 
-# English documentation
+> **English · v0.7.0 core documentation**
 
-LeoMiniGames is a modular Qt 6 / Qt Quick mini-game launcher, runtime and content ecosystem. v0.7.0 focuses on **compatibility, scoped services, package validation and a safer SDK** without arbitrarily breaking supported v0.5/v0.6 RCC content.
+LeoMiniGames is a modular Qt 6 / Qt Quick mini-game launcher, runtime and content ecosystem. This language hub covers v0.7.0 and links user, developer and reference documentation without duplicating private implementation details.
 
-## Start here
+## Related core pages
 
-| You are... | Read |
-|---|---|
-| Player | [Getting Started](EN-Getting-Started) → [User Guide](EN-User-Guide) |
-| Game/mod developer | [Developer Guide](EN-Developer-Guide) → [RCC Package Format](EN-RCC-Package-Format) → [Host Services](EN-Host-Services) |
-| Theme author | [Theme System](EN-Theme-System) |
-| Translator | [Localization](EN-Localization) |
-| Publisher | [Publisher Trust & Security](EN-Publisher-Trust-Security) |
-| Maintainer/release engineer | [Architecture](EN-Architecture) → [Building & Releases](EN-Building-Releases) |
+- [Getting Started](EN-Getting-Started)
+- [User Guide](EN-User-Guide)
+- [Architecture](EN-Architecture)
+- [Developer Guide](EN-Developer-Guide)
+- [Package & SDK](EN-Package-SDK)
+- [Themes & Localization](EN-Theme-Localization)
+- [Save & Lifecycle](EN-Save-Lifecycle)
+- [Trust & Security](EN-Trust-Security)
+- [Build & Troubleshooting](EN-Build-Troubleshooting)
+- [FAQ](EN-FAQ)
+- [v0.7.0](EN-Version-0.7.0)
 
-## v0.7.0 in one paragraph
+## Translation status
 
-Modern packages can negotiate API versions and required capabilities, while legacy packages may continue through compatibility facades. Downloadable RCC/QML content is validated, mounted in a game namespace and executed with game-scoped services. Theme, save, localization, audio, haptics, input, lifecycle, statistics, achievements and diagnostics are host-owned services. Publisher verification and Native/L3 authority are trust decisions, not manifest flags.
+Core-page coverage: **complete for the current v0.7.0 application locale set**. Deep API/ABI specifications remain canonical in English so exact contracts do not drift between translations. Native-speaker review is still welcome for wording improvements.
 
-## Important terminology
+## Canonical technical references
 
-- **Built-in game:** C++/Qt plugin shipped with the application.
-- **RCC game/mod:** downloadable QML/JavaScript/resource package.
-- **Level 1:** legacy/basic RCC contract.
-- **Level 2:** modern RCC with host services.
-- **Level 3 / Native:** reviewed native C++/Qt extension with explicit trust.
-- **Theme:** data-only RCC presentation package, separate from games/mods.
-- **Canonical docs:** English wiki pages and repository contracts.
+- [English canonical technical home](EN-Home)
+- [Documentation map](Documentation-Map)
+
+## Related core pages
+
+- [Getting Started](EN-Getting-Started)
+- [User Guide](EN-User-Guide)
+- [Developer Guide](EN-Developer-Guide)

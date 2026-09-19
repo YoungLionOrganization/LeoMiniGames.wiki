@@ -1,30 +1,23 @@
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=User-Guide -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+# User Guide — LeoMiniGames v0.7.0
 
-# User guide
+> **English · v0.7.0 core documentation**
 
-## Library and content
+This guide explains the player-facing model: the Library, installed content, market packages, themes, settings, offline behavior and the distinction between app preferences and durable game state.
 
-The Library combines built-in games and installed/catalog content while preserving the difference between host-shipped plugins and external packages. Installing an external package does not make it a native plugin.
+## v0.7.0 contract anchors
 
-## Settings
+- **Library:** built-in + installed external content
+- **Market:** catalog content is verified before activation
+- **Themes:** exactly one active theme; runtime fallback exists
+- **Settings:** application/game preferences are separate from gameplay saves
+- **Offline:** built-in games and installed packages can work without continuous network access when their own features allow it
 
-Application-wide preferences belong to the host settings system. Examples include language, global audio preferences and interface behavior. Individual games may expose game-scoped settings such as difficulty, hint preference or control layout.
+## Canonical technical references
 
-Progress such as level, coins, inventory, quest state or world state belongs to game save data, not ordinary settings.
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
 
-## Themes
+## Related core pages
 
-Only one theme is active at a time. Themes control semantic presentation values such as backgrounds, surfaces, text, borders, spacing, radius, typography and motion tokens. Themes do not own gameplay rules.
-
-## Offline behavior
-
-Built-in games are intended to remain usable without the catalog. A game that implements time-based progression should calculate offline progression from durable timestamps and should not depend on thousands of UI updates while catching up.
-
-## Updates and compatibility
-
-v0.7.0 is compatibility-first. A package without modern `api_version` metadata can still be treated as a legacy package when it otherwise follows a supported contract. Compatibility does not restore unsafe private host access.
-
-## When something fails
-
-Use [Troubleshooting](EN-Troubleshooting). For local packages, Developer Lab diagnostics should be your first stop.
+- [Getting Started](EN-Getting-Started)
+- [Themes & Localization](EN-Theme-Localization)
+- [Save & Lifecycle](EN-Save-Lifecycle)

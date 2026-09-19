@@ -1,1 +1,1 @@
-**LeoMiniGames Wiki — v0.7.0.** Canonical documentation is English. [Languages](Languages) · [Repository](https://github.com/YoungLionOrganization/LeoMiniGames)
+**LeoMiniGames v0.7.0 Wiki** · [Home](Home) · [Languages](Languages) · [Documentation Map](Documentation-Map) · English is canonical for exact API/ABI/security contracts.

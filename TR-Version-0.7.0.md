@@ -1,21 +1,27 @@
-<!-- LMG-WIKI: v0.7.0 | locale=TR | page=Version-0.7.0 -->
-> **LeoMiniGames Wiki · v0.7.0** · [TR Home](TR-Home) · [Languages](Languages) · [v0.7.0](TR-Version-0.7.0)
+# v0.7.0 — LeoMiniGames v0.7.0
 
-# v0.7.0 dokümantasyon kapsamı
+> **Türkçe · v0.7.0 core documentation**
 
-Bu wiki paketi özellikle **LeoMiniGames v0.7.0** için hazırlanmıştır.
+v0.7.0 uyumluluk öncelikli bir güvenlik ve SDK sürümüdür: desteklenen v0.5/v0.6 RCC içeriklerini korurken scoped servisler, daha sıkı trust sınırları, daha sağlam persistence ve modern package negotiation getirir.
 
-Ana başlıklar:
+## v0.7.0 sözleşme sabitleri
 
-- compatibility-first API/capability negotiation;
-- v0.5/v0.6 RCC içeriği için destek;
-- namespace-contained legacy RCC prefix;
-- external QML engine + scoped services;
-- atomic/checksummed GameSave ve migration;
-- genişletilmiş host servisleri;
-- tema alias/token sistemi;
-- deterministik i18n fallback;
-- self-declared olmayan publisher trust;
-- çok platformlu build/release ve validator yapısı.
+- **Release focus:** compatibility-first security and SDK upgrade
+- **Legacy packages:** preserved through scoped adapters and contained legacy mount support
+- **Modern packages:** explicit API/capability negotiation
+- **Persistence:** forced lifecycle saves + atomic checked save format
+- **Security:** scoped external QML services + authoritative publisher trust
+- **Developer tooling:** Developer Lab + diagnostics + session RCC validation
 
-Gelecekte v0.8+ davranışı değiştirirse v0.7 tarihsel bilgisini sessizce değiştirme; migration linki ve sürüm notu ekle.
+## Kanonik teknik referanslar
+
+- [`RELEASES.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/RELEASES.md)
+- [`CHANGELOG.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/CHANGELOG.md)
+
+## İlgili temel sayfalar
+
+- [Mimari](TR-Architecture)
+- [Güven ve Güvenlik](TR-Trust-Security)
+- [Derleme ve Sorun Giderme](TR-Build-Troubleshooting)
+
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.

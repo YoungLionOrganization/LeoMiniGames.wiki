@@ -1,67 +1,47 @@
-# Languages and translation status
+# Languages and Coverage — v0.7.0
 
-> **Wiki target:** LeoMiniGames v0.7.0  
-> **Canonical documentation:** English (`EN-*`)  
-> **Naming rule:** `<WIKI_LOCALE>-<PAGE_ID>.md`
+The table distinguishes **actual v0.7.0 application locales** from future wiki/app candidates. A planned wiki landing page does not imply runtime language support. See [Language Expansion Policy](Language-Expansion-Policy).
 
-The application and wiki are related but independent translation surfaces. A language file existing in `resources/i18n/` does **not** imply that every wiki page has been translated.
-
-## Current language registry
-
-| App locale | Wiki prefix | Native name | Direction | Wiki coverage |
-|---|---|---|---|---|
-| `ar` | `AR` | العربية | RTL | Landing + EN fallback |
-| `az` | `AZ` | Azərbaycanca | LTR | Core pages |
-| `de` | `DE` | Deutsch | LTR | Landing + EN fallback |
-| `el` | `EL` | Ελληνικά | LTR | Landing + EN fallback |
-| `en` | `EN` | English | LTR | Complete |
-| `es` | `ES` | Español | LTR | Landing + EN fallback |
-| `fa` | `FA` | فارسی | RTL | Landing + EN fallback |
-| `fr` | `FR` | Français | LTR | Landing + EN fallback |
-| `hi` | `HI` | हिन्दी | LTR | Landing + EN fallback |
-| `id` | `ID` | Bahasa Indonesia | LTR | Landing + EN fallback |
-| `it` | `IT` | Italiano | LTR | Landing + EN fallback |
-| `ja` | `JA` | 日本語 | LTR | Landing + EN fallback |
-| `ko` | `KO` | 한국어 | LTR | Landing + EN fallback |
-| `nl` | `NL` | Nederlands | LTR | Landing + EN fallback |
-| `pl` | `PL` | Polski | LTR | Landing + EN fallback |
-| `pt` | `PT` | Português | LTR | Landing + EN fallback |
-| `ru` | `RU` | Русский | LTR | Landing + EN fallback |
-| `sv` | `SV` | Svenska | LTR | Landing + EN fallback |
-| `tr` | `TR` | Türkçe | LTR | Complete |
-| `uk` | `UK` | Українська | LTR | Landing + EN fallback |
-| `vi` | `VI` | Tiếng Việt | LTR | Landing + EN fallback |
-| `zh_cn` | `ZH-CN` | 简体中文 | LTR | Landing + EN fallback |
-| `zh_tw` | `ZH-TW` | 繁體中文 | LTR | Landing + EN fallback |
-
-## Translation contract
-
-Every translated page keeps the same stable **page ID** as English. For example:
-
-```text
-EN-Architecture.md
-TR-Architecture.md
-AZ-Architecture.md
-DE-Architecture.md
-```
-
-The visible `#` heading may be localized. The filename is not translated. This makes language switching deterministic and prevents links from breaking when terminology changes.
-
-### Fallback rule
-
-1. Open the requested localized page if it exists.
-2. If it does not exist, link to the matching `EN-*` canonical page.
-3. Never add an empty page merely to claim language coverage.
-4. Never silently machine-translate security, licensing, publisher-trust or API contracts and mark them as reviewed.
-
-## Adding a new language later
-
-Add one object to `config/languages.json`, run:
-
-```text
-python tools/add_language.py <app-locale> <WIKI-PREFIX> "<Native Name>" [ltr|rtl]
-```
-
-Then translate `XX-Home.md` first. Translate other pages incrementally while retaining the same page IDs. Finally run `python tools/validate_wiki.py`.
-
-See [EN-Localization](EN-Localization) / [TR-Localization](TR-Localization).
+| Language | Locale | Runtime | Wiki | Direction |
+|---|---:|---|---|---|
+| [العربية](AR-Home) | `ar` | v0.7.0 | complete-core | rtl |
+| [Azərbaycanca](AZ-Home) | `az` | v0.7.0 | complete-core | ltr |
+| [Deutsch](DE-Home) | `de` | v0.7.0 | complete-core | ltr |
+| [Ελληνικά](EL-Home) | `el` | v0.7.0 | complete-core | ltr |
+| [English](EN-Home) | `en` | v0.7.0 | complete-core | ltr |
+| [Español](ES-Home) | `es` | v0.7.0 | complete-core | ltr |
+| [فارسی](FA-Home) | `fa` | v0.7.0 | complete-core | rtl |
+| [Français](FR-Home) | `fr` | v0.7.0 | complete-core | ltr |
+| [हिन्दी](HI-Home) | `hi` | v0.7.0 | complete-core | ltr |
+| [Bahasa Indonesia](ID-Home) | `id` | v0.7.0 | complete-core | ltr |
+| [Italiano](IT-Home) | `it` | v0.7.0 | complete-core | ltr |
+| [日本語](JA-Home) | `ja` | v0.7.0 | complete-core | ltr |
+| [한국어](KO-Home) | `ko` | v0.7.0 | complete-core | ltr |
+| [Nederlands](NL-Home) | `nl` | v0.7.0 | complete-core | ltr |
+| [Polski](PL-Home) | `pl` | v0.7.0 | complete-core | ltr |
+| [Português](PT-Home) | `pt` | v0.7.0 | complete-core | ltr |
+| [Русский](RU-Home) | `ru` | v0.7.0 | complete-core | ltr |
+| [Svenska](SV-Home) | `sv` | v0.7.0 | complete-core | ltr |
+| [Türkçe](TR-Home) | `tr` | v0.7.0 | complete-core | ltr |
+| [Українська](UK-Home) | `uk` | v0.7.0 | complete-core | ltr |
+| [Tiếng Việt](VI-Home) | `vi` | v0.7.0 | complete-core | ltr |
+| [简体中文](ZH-CN-Home) | `zh_cn` | v0.7.0 | complete-core | ltr |
+| [繁體中文](ZH-TW-Home) | `zh_tw` | v0.7.0 | complete-core | ltr |
+| [Български](BG-Home) | `bg` | planned-not-v0.7.0 | planned | ltr |
+| [Čeština](CS-Home) | `cs` | planned-not-v0.7.0 | planned | ltr |
+| [Dansk](DA-Home) | `da` | planned-not-v0.7.0 | planned | ltr |
+| [Suomi](FI-Home) | `fi` | planned-not-v0.7.0 | planned | ltr |
+| [עברית](HE-Home) | `he` | planned-not-v0.7.0 | planned | rtl |
+| [Magyar](HU-Home) | `hu` | planned-not-v0.7.0 | planned | ltr |
+| [ქართული](KA-Home) | `ka` | planned-not-v0.7.0 | planned | ltr |
+| [Қазақша](KK-Home) | `kk` | planned-not-v0.7.0 | planned | ltr |
+| [Bahasa Melayu](MS-Home) | `ms` | planned-not-v0.7.0 | planned | ltr |
+| [Norsk bokmål](NB-Home) | `nb` | planned-not-v0.7.0 | planned | ltr |
+| [Română](RO-Home) | `ro` | planned-not-v0.7.0 | planned | ltr |
+| [Slovenčina](SK-Home) | `sk` | planned-not-v0.7.0 | planned | ltr |
+| [Српски](SR-Home) | `sr` | planned-not-v0.7.0 | planned | ltr |
+| [ไทย](TH-Home) | `th` | planned-not-v0.7.0 | planned | ltr |
+| [Oʻzbekcha](UZ-Home) | `uz` | planned-not-v0.7.0 | planned | ltr |
+| [বাংলা](BN-Home) | `bn` | planned-not-v0.7.0 | planned | ltr |
+| [اردو](UR-Home) | `ur` | planned-not-v0.7.0 | planned | rtl |
+| [Filipino](FIL-Home) | `fil` | planned-not-v0.7.0 | planned | ltr |

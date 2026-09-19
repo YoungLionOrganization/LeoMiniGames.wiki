@@ -1,10 +1,26 @@
-<!-- LMG-WIKI: v0.7.0 | locale=AZ | page=Getting-Started -->
-> **LeoMiniGames Wiki · v0.7.0** · [AZ Home](AZ-Home) · [Languages](Languages) · [v0.7.0](AZ-Version-0.7.0)
+# Başlanğıc — LeoMiniGames v0.7.0
 
-# Başlanğıc
+> **Azərbaycanca · v0.7.0 core documentation**
 
-Rəsmi build-i platformana uyğun quraşdır, tətbiqi aç və Library-dən oyun seç. Built-in oyunlar offline işləmək üçün nəzərdə tutulur.
+Bu səhifə yeni istifadəçi və ya töhfə verəni repodan işlək v0.7.0 mühitinə aparır. Runtime, build və məzmun paketi tələbləri ayrı göstərilir ki, platforma qurulması oyun inkişafı ilə qarışmasın.
 
-Developer üçün yeni RCC paketlərinin daxili prefix-i `/` olmalıdır; host onları `qrc:/mods/<id>/` altında mount edir. Private `LeoMiniGames` QML modulunu import etmək əvəzinə public host service-lərdən istifadə et.
+## v0.7.0 müqavilə dayaqları
 
-Local RCC testləri üçün Developer Lab üstünlük təşkil edir.
+- **Application:** LeoMiniGames v0.7.0
+- **Platforms:** Windows · Linux · Android · iOS/iPadOS · macOS
+- **Minimum Qt API floor:** Qt 6.5+
+- **Local development:** Qt 6.11.1 supported
+- **Content:** built-ins · RCC games/mods · themes · reviewed Native/L3
+
+## Kanonik texniki istinadlar
+
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
+- [`docs/BUILDING.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/docs/BUILDING.md)
+
+## Əlaqəli əsas səhifələr
+
+- [İstifadəçi bələdçisi](AZ-User-Guide)
+- [Build və problemlərin həlli](AZ-Build-Troubleshooting)
+- [v0.7.0](AZ-Version-0.7.0)
+
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.

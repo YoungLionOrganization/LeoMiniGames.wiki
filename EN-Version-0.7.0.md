@@ -1,31 +1,25 @@
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=Version-0.7.0 -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+# v0.7.0 — LeoMiniGames v0.7.0
 
-# v0.7.0 documentation scope
+> **English · v0.7.0 core documentation**
 
-This wiki package was authored specifically for **LeoMiniGames v0.7.0**.
+v0.7.0 is a compatibility-first security and SDK release: it preserves supported v0.5/v0.6 RCC content while introducing scoped services, safer trust boundaries, stronger persistence and explicit modern package negotiation.
 
-## Major v0.7.0 themes
+## v0.7.0 contract anchors
 
-- compatibility-first API/capability negotiation;
-- continued support for supported v0.5/v0.6 RCC packages;
-- namespace-contained legacy RCC prefix support;
-- separate external QML engine with scoped service facades;
-- GameSave durability, backups/checksums and schema migration;
-- expanded host services and Developer Lab diagnostics;
-- larger semantic theme/token contract;
-- deterministic localization fallback;
-- publisher trust that cannot be self-declared by packages;
-- multi-platform build/release lanes and stronger validators.
+- **Release focus:** compatibility-first security and SDK upgrade
+- **Legacy packages:** preserved through scoped adapters and contained legacy mount support
+- **Modern packages:** explicit API/capability negotiation
+- **Persistence:** forced lifecycle saves + atomic checked save format
+- **Security:** scoped external QML services + authoritative publisher trust
+- **Developer tooling:** Developer Lab + diagnostics + session RCC validation
 
-## Documentation stability
+## Canonical technical references
 
-Pages are version-labelled because future releases may change:
-- manifest/schema fields;
-- capability names;
-- service methods;
-- supported platform artifacts;
-- publisher policy;
-- installer/build workflows.
+- [`RELEASES.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/RELEASES.md)
+- [`CHANGELOG.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/CHANGELOG.md)
 
-When v0.8.0 or later is prepared, do not silently rewrite historical v0.7 behavior. Either annotate the changed section or create a new version-specific page set while retaining a migration link.
+## Related core pages
+
+- [Architecture](EN-Architecture)
+- [Trust & Security](EN-Trust-Security)
+- [Build & Troubleshooting](EN-Build-Troubleshooting)

@@ -1,16 +1,36 @@
-<!-- LMG-WIKI: v0.7.0 | locale=VI | page=Home -->
-# Tiếng Việt — LeoMiniGames Wiki
+# Trang chủ — LeoMiniGames v0.7.0
 
-> **Documentation target: v0.7.0**
+> **Tiếng Việt · v0.7.0 core documentation**
 
-A full reviewed Tiếng Việt wiki translation is not yet maintained in this package. This page intentionally falls back to the canonical English documentation instead of presenting unreviewed machine-translated technical/security text.
+LeoMiniGames là launcher mini-game, runtime và hệ sinh thái nội dung dạng mô-đun dựa trên Qt 6 / Qt Quick. Trung tâm ngôn ngữ này tập hợp tài liệu v0.7.0 cho người dùng, nhà phát triển và tham chiếu kỹ thuật.
 
-- [English documentation](EN-Home)
-- [Getting Started](EN-Getting-Started)
-- [User Guide](EN-User-Guide)
-- [Developer Guide](EN-Developer-Guide)
-- [Localization](EN-Localization)
-- [v0.7.0 scope](EN-Version-0.7.0)
-- [All languages](Languages)
+## Trang cốt lõi liên quan
 
-Translators can add `VI-<PAGE-ID>.md` pages without changing the global wiki architecture. Keep the same page IDs as English.
+- [Bắt đầu](VI-Getting-Started)
+- [Hướng dẫn người dùng](VI-User-Guide)
+- [Kiến trúc](VI-Architecture)
+- [Hướng dẫn nhà phát triển](VI-Developer-Guide)
+- [Gói và SDK](VI-Package-SDK)
+- [Chủ đề và bản địa hóa](VI-Theme-Localization)
+- [Lưu và vòng đời](VI-Save-Lifecycle)
+- [Tin cậy và bảo mật](VI-Trust-Security)
+- [Build và khắc phục sự cố](VI-Build-Troubleshooting)
+- [FAQ](VI-FAQ)
+- [v0.7.0](VI-Version-0.7.0)
+
+## Trạng thái bản dịch
+
+Core-page coverage: **complete for the current v0.7.0 application locale set**. Deep API/ABI specifications remain canonical in English so exact contracts do not drift between translations. Native-speaker review is still welcome for wording improvements.
+
+## Tham chiếu kỹ thuật chuẩn
+
+- [English canonical technical home](EN-Home)
+- [Documentation map](Documentation-Map)
+
+## Trang cốt lõi liên quan
+
+- [Bắt đầu](VI-Getting-Started)
+- [Hướng dẫn người dùng](VI-User-Guide)
+- [Hướng dẫn nhà phát triển](VI-Developer-Guide)
+
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.

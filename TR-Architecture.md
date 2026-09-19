@@ -1,43 +1,27 @@
-<!-- LMG-WIKI: v0.7.0 | locale=TR | page=Architecture -->
-> **LeoMiniGames Wiki · v0.7.0** · [TR Home](TR-Home) · [Languages](Languages) · [v0.7.0](TR-Version-0.7.0)
+# Mimari — LeoMiniGames v0.7.0
 
-# Mimari
+> **Türkçe · v0.7.0 core documentation**
 
-## Genel yapı
+v0.7.0 mimarisi shell, Game Host, harici QML çalışma zamanı ve oyun kapsamlı host servislerini ayırır. Geriye dönük uyumluluk, sınırsız host erişimini geri vermek yerine adapter ve paket negotiation ile sağlanır.
 
-```text
-                         LeoMiniGames Shell
-                                |
-          +---------------------+--------------------+
-          |                     |                    |
-    Built-in pluginler     Kurulu RCC         Developer RCC
-          |                     |               session-only
-          +---------------------+--------------------+
-                                |
-                       Game Host / Runtime
-                                |
-  Theme | I18n | Save | Audio | Haptics | Input | Lifecycle
-  Stats | Achievements | Events | Random | Resources | Diagnostics
-                                |
-                       game-scoped facade
-                                |
-                       External QQmlEngine
-```
+## v0.7.0 sözleşme sabitleri
 
-Shell global ayarları, paket kurulumunu, güven bilgisini, dosya konumlarını ve lifecycle’ı yönetir. Dış QML paketlerine ham uygulama internalları verilmez.
+- **Shell:** owns UI, package installation, trusted metadata and global settings
+- **Runtime:** Game Host / external game runtime
+- **External QML:** separate QQmlEngine + game-scoped facades
+- **Package mount:** qrc:/mods/<id>/
+- **Compatibility:** v0.5/v0.6 adapters + v0.7 API/capability negotiation
 
-## Persistence katmanları
+## Kanonik teknik referanslar
 
-- global uygulama tercihleri → `SettingsManager` / QSettings;
-- oyun tercihleri → `GameSettings`;
-- oyun ilerlemesi → `GameSave`;
-- istatistik → `GameStats`;
-- achievement → `Achievements`.
+- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
+- [`SECURITY.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/SECURITY.md)
+- [`COMPATIBILITY_REPORT.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/COMPATIBILITY_REPORT.md)
 
-## Compatibility
+## İlgili temel sayfalar
 
-v0.7.0; modern metadata’sı olmayan v0.5/v0.6 paketlerini, namespace içinde kalan eski RCC prefix’ini ve eski servis adlarını scoped adapter’larla destekler.
+- [Geliştirici Rehberi](TR-Developer-Guide)
+- [Paket ve SDK](TR-Package-SDK)
+- [Güven ve Güvenlik](TR-Trust-Security)
 
-## Güven
-
-Publisher/Native yetkisi manifestten gelmez. Trust provenance host/backend tarafında çözülür.
+> Exact API names, manifest keys, file formats and trust semantics are defined by the English canonical references and repository source. This localized core page is maintained for v0.7.0 navigation and explanation.
