@@ -1,6 +1,7 @@
 # Security Model — 繁體中文 — LeoMiniGames v0.7.0
 
-> **繁體中文 · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 本頁詳細說明 LeoMiniGames v0.7.0 的 Security Model。內容同時面向使用者、開發者、發佈者與維護者，結合實際步驟與精確的執行階段與套件規則。
 
@@ -10,9 +11,19 @@ v0.7.0 的核心原則是在不破壞受支援舊內容的前提下，讓新內�
 
 在認為修改完成之前，應驗證 runtime 行為、resources、本地化、持久化、lifecycle、input、audio 以及相關 desktop/mobile 打包路徑。
 
-## 範圍與目的
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## 本地化契約摘要
 
-Detailed threat boundaries for RCC namespaces, external QML, network, native plugins, save/state, audio and diagnostics.
+在 v0.7.0 中，受支援的 v0.5/v0.6 RCC 套件即使沒有 `api_version` 仍保持有效；現代套件透過 `api_version` 與 `required_capabilities` 協商能力。新 RCC 使用內部前綴 `/`，由 host 掛載到 `qrc:/mods/<id>/`；歷史 `/mods/<id>` 版面只有在 namespace 完全限制於套件內時才透過相容路徑接受。外部 QML 在獨立 `QQmlEngine` 中透過 game-scoped facade 執行，這可降低權限，但不是程序級 sandbox。持久遊戲狀態使用 `GameSave`，偏好設定使用 `GameSettings`。Official/Verified/Native-L3 信任不能由 `manifest.json` 自行宣告，必須來自權威 YoungLion trust metadata。Audio 與 haptics 為可選 capability，失敗時必須安全降級。
+
+## 發佈與 QA 要求
+
+發佈前應驗證 QML 解析與資源、`save → disk → reload → restore`、background/foreground 及重要操作後立即關閉、執行期語言/主題切換、placeholder 一致性、桌面 mouse/keyboard 與行動 touch/safe-area、audio/haptics fallback、RCC namespace 與 trust metadata。CI、靜態 validator、simulator 與 cross-build 都是證據，但不能取代真實裝置 QA。
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -95,3 +106,9 @@ Detailed threat boundaries for RCC namespaces, external QML, network, native plu
 ## 相關頁面
 
 [Home](ZH-TW-Home) · [Getting Started](ZH-TW-Getting-Started) · [User Guide](ZH-TW-User-Guide) · [Architecture](ZH-TW-Architecture) · [Content System](ZH-TW-Content-System) · [Developer Guide](ZH-TW-Developer-Guide) · [Package & SDK](ZH-TW-Package-SDK) · [Host Services](ZH-TW-Host-Services) · [Plugin Levels](ZH-TW-Plugin-Levels) · [Theme & Localization](ZH-TW-Theme-Localization) · [Localization](ZH-TW-Localization) · [Save & Lifecycle](ZH-TW-Save-Lifecycle) · [Save System](ZH-TW-Save-System) · [Publisher Trust & Security](ZH-TW-Trust-Security) · [Security Model](ZH-TW-Security-Model) · [Build & Troubleshooting](ZH-TW-Build-Troubleshooting) · [Testing & QA](ZH-TW-Testing-QA) · [Licensing & Publishing](ZH-TW-Licensing-Publishing) · [FAQ](ZH-TW-FAQ) · [Version 0.7.0](ZH-TW-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Security-Model) · [🌐](Languages)

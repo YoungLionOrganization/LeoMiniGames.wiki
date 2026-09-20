@@ -1,6 +1,7 @@
 # मुखपृष्ठ — LeoMiniGames v0.7.0
 
-> **हिन्दी · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 यह पृष्ठ LeoMiniGames v0.7.0 के लिए Home का विस्तृत दस्तावेज़ है। इसमें उपयोगकर्ताओं, डेवलपर्स, प्रकाशकों और maintainers के व्यावहारिक चरणों को सटीक runtime और package नियमों के साथ जोड़ा गया है।
 
@@ -44,6 +45,21 @@ Core-page coverage: **complete for the current v0.7.0 application locale set**. 
 - [शुरुआत](HI-Getting-Started)
 - [उपयोगकर्ता गाइड](HI-User-Guide)
 - [डेवलपर गाइड](HI-Developer-Guide)
+
+
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## स्थानीयकृत अनुबंध सारांश
+
+v0.7.0 में समर्थित v0.5/v0.6 RCC पैकेज `api_version` न होने पर भी मान्य रहते हैं; आधुनिक पैकेज `api_version` और `required_capabilities` पर negotiation करते हैं। नए RCC पैकेज आंतरिक prefix `/` उपयोग करते हैं और host उन्हें `qrc:/mods/<id>/` के नीचे mount करता है; ऐतिहासिक `/mods/<id>` layout तभी स्वीकार होता है जब namespace पूरी तरह पैकेज के भीतर सीमित हो। External QML अलग `QQmlEngine` में game-scoped facades के साथ चलता है; इससे privilege कम होता है, लेकिन यह process sandbox नहीं है। टिकाऊ game state `GameSave` में, preferences `GameSettings` में रहते हैं, और Official/Verified/Native-L3 trust authoritative YoungLion metadata से आता है, `manifest.json` से नहीं। Audio और haptics optional capabilities हैं और failure पर सुरक्षित रूप से degrade होने चाहिए।
+
+## रिलीज़ और QA अपेक्षाएँ
+
+प्रकाशन से पहले QML parsing/resources, `save → disk → reload → restore`, background/foreground और महत्वपूर्ण action के तुरंत बाद close, runtime language/theme switching, placeholder parity, desktop mouse/keyboard और mobile touch/safe-area paths, audio/haptics fallback, RCC namespace और trust metadata जाँचें। CI, static validators, simulators और cross-build evidence देते हैं, लेकिन real-device QA का स्थान नहीं लेते।
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -124,3 +140,9 @@ Navigation hub for the v0.7.0 documentation set, language status and the split b
 ## संबंधित पृष्ठ
 
 [Home](HI-Home) · [Getting Started](HI-Getting-Started) · [User Guide](HI-User-Guide) · [Architecture](HI-Architecture) · [Content System](HI-Content-System) · [Developer Guide](HI-Developer-Guide) · [Package & SDK](HI-Package-SDK) · [Host Services](HI-Host-Services) · [Plugin Levels](HI-Plugin-Levels) · [Theme & Localization](HI-Theme-Localization) · [Localization](HI-Localization) · [Save & Lifecycle](HI-Save-Lifecycle) · [Save System](HI-Save-System) · [Publisher Trust & Security](HI-Trust-Security) · [Security Model](HI-Security-Model) · [Build & Troubleshooting](HI-Build-Troubleshooting) · [Testing & QA](HI-Testing-QA) · [Licensing & Publishing](HI-Licensing-Publishing) · [FAQ](HI-FAQ) · [Version 0.7.0](HI-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Home) · [🌐](Languages)

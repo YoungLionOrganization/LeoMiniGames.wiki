@@ -1,5 +1,8 @@
 # Licensing and Publishing — v0.7.0
 
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
+
 > **English · LeoMiniGames v0.7.0 · runtime supported**
 
 This page documents Licensing & Publishing for LeoMiniGames v0.7.0. It combines operational guidance with the exact runtime and package rules that developers, publishers and maintainers need.

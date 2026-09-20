@@ -1,6 +1,7 @@
 # Начало работы — LeoMiniGames v0.7.0
 
-> **Русский · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 Эта страница подробно описывает Getting Started в LeoMiniGames v0.7.0. Здесь практические шаги для пользователей, разработчиков, издателей и сопровождающих объединены с точными правилами runtime и пакетов.
 
@@ -34,6 +35,21 @@
 - [Руководство пользователя](RU-User-Guide)
 - [Сборка и устранение неполадок](RU-Build-Troubleshooting)
 - [v0.7.0](RU-Version-0.7.0)
+
+
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Локализованная сводка контракта
+
+В v0.7.0 поддерживаемые RCC-пакеты v0.5/v0.6 остаются допустимыми даже без `api_version`; современные пакеты согласуют `api_version` и `required_capabilities`. Новые RCC используют внутренний префикс `/` и монтируются в `qrc:/mods/<id>/`; историческая схема `/mods/<id>` принимается только при полном ограничении namespace пакетом. Внешний QML работает в отдельном `QQmlEngine` с facade, ограниченными конкретной игрой; это уменьшает привилегии, но не является процессной песочницей. Постоянное состояние хранится через `GameSave`, настройки — через `GameSettings`, а доверие Official/Verified/Native-L3 поступает из авторитетных метаданных YoungLion, а не из `manifest.json`. Аудио и haptics являются необязательными возможностями и должны безопасно отключаться при ошибке.
+
+## Требования к выпуску и QA
+
+Перед публикацией необходимо проверить QML и ресурсы, цепочку `save → disk → reload → restore`, background/foreground и немедленное закрытие после важной операции, переключение языка/темы во время работы, соответствие placeholders, мышь/клавиатуру desktop и touch/safe-area mobile, fallback аудио/haptics, namespace RCC и trust metadata. CI, статические валидаторы, симуляторы и cross-build дают доказательства, но не заменяют QA на реальном устройстве.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -114,3 +130,9 @@ Installation, first run, library navigation, offline built-ins, market content, 
 ## Связанные страницы
 
 [Home](RU-Home) · [Getting Started](RU-Getting-Started) · [User Guide](RU-User-Guide) · [Architecture](RU-Architecture) · [Content System](RU-Content-System) · [Developer Guide](RU-Developer-Guide) · [Package & SDK](RU-Package-SDK) · [Host Services](RU-Host-Services) · [Plugin Levels](RU-Plugin-Levels) · [Theme & Localization](RU-Theme-Localization) · [Localization](RU-Localization) · [Save & Lifecycle](RU-Save-Lifecycle) · [Save System](RU-Save-System) · [Publisher Trust & Security](RU-Trust-Security) · [Security Model](RU-Security-Model) · [Build & Troubleshooting](RU-Build-Troubleshooting) · [Testing & QA](RU-Testing-QA) · [Licensing & Publishing](RU-Licensing-Publishing) · [FAQ](RU-FAQ) · [Version 0.7.0](RU-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Getting-Started) · [🌐](Languages)

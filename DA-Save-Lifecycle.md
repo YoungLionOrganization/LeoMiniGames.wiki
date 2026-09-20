@@ -1,6 +1,7 @@
 # Save & Lifecycle — Dansk — LeoMiniGames v0.7.0
 
-> **Dansk · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Denne side dokumenterer Save & Lifecycle for LeoMiniGames v0.7.0 i detaljer og kombinerer praktiske trin med de præcise runtime- og pakkeregler.
 
@@ -10,9 +11,19 @@ Hovedreglen er at bevare understøttet legacy-indhold og lade nyt indhold bruge 
 
 Før en ændring er færdig, skal runtime-adfærd, ressourcer, lokalisering, persistence, lifecycle, input, audio og relevant desktop/mobile-pakning kontrolleres.
 
-## Omfang og formål
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Lokaliseret kontraktoversigt
 
-Durable state across autosave, important actions, background/foreground, close/unload and offline progression without mixing settings and save data.
+I v0.7.0 forbliver understøttede v0.5/v0.6 RCC-pakker gyldige uden `api_version`; moderne pakker forhandler `api_version` og `required_capabilities`. Nye RCC-pakker bruger internt prefix `/` og mountes under `qrc:/mods/<id>/`; det historiske layout `/mods/<id>` accepteres kun, når namespace er fuldt afgrænset i pakken. Ekstern QML kører i en separat `QQmlEngine` med game-scoped facades; det reducerer privilegier, men er ikke en process sandbox. Vedvarende spiltilstand hører til `GameSave`, præferencer til `GameSettings`, og Official/Verified/Native-L3 trust kommer fra autoritative YoungLion metadata, ikke `manifest.json`. Audio og haptics er valgfrie capabilities og skal kunne fejle sikkert.
+
+## Krav til release og QA
+
+Før publicering skal QML/resources, `save → disk → reload → restore`, background/foreground og øjeblikkelig lukning efter vigtige handlinger, runtime sprog-/temaskift, placeholder parity, desktop mouse/keyboard og mobile touch/safe-area, audio/haptics fallback, RCC namespace og trust metadata verificeres. CI, statiske validatorer, simulatorer og cross-builds er evidens, men erstatter ikke QA på rigtig hardware.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -94,3 +105,9 @@ Durable state across autosave, important actions, background/foreground, close/u
 ## Relaterede sider
 
 [Home](DA-Home) · [Getting Started](DA-Getting-Started) · [User Guide](DA-User-Guide) · [Architecture](DA-Architecture) · [Content System](DA-Content-System) · [Developer Guide](DA-Developer-Guide) · [Package & SDK](DA-Package-SDK) · [Host Services](DA-Host-Services) · [Plugin Levels](DA-Plugin-Levels) · [Theme & Localization](DA-Theme-Localization) · [Localization](DA-Localization) · [Save & Lifecycle](DA-Save-Lifecycle) · [Save System](DA-Save-System) · [Publisher Trust & Security](DA-Trust-Security) · [Security Model](DA-Security-Model) · [Build & Troubleshooting](DA-Build-Troubleshooting) · [Testing & QA](DA-Testing-QA) · [Licensing & Publishing](DA-Licensing-Publishing) · [FAQ](DA-FAQ) · [Version 0.7.0](DA-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Save-Lifecycle) · [🌐](Languages)

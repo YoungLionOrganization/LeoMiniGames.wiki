@@ -1,6 +1,7 @@
 # Host Services — Filipino — LeoMiniGames v0.7.0
 
-> **Filipino · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Detalyadong dinodokumento ng pahinang ito ang Host Services para sa LeoMiniGames v0.7.0 at pinagsasama ang praktikal na hakbang sa eksaktong runtime at package rules.
 
@@ -10,9 +11,19 @@ Ang pangunahing prinsipyo ay panatilihin ang suportadong legacy content at gamit
 
 Bago ituring na kumpleto ang pagbabago, i-validate ang runtime behavior, resources, localization, persistence, lifecycle, input, audio, at kaugnay na desktop/mobile packaging path.
 
-## Saklaw at layunin
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Naka-localize na buod ng kontrata
 
-The game-facing service surface: theme, i18n, save, settings, audio, haptics, input, lifecycle, stats, achievements, resources, logging, events, random and clock.
+Sa v0.7.0, nananatiling valid ang suportadong v0.5/v0.6 RCC packages kahit walang `api_version`; ang modern packages ay nakikipag-negotiate gamit ang `api_version` at `required_capabilities`. Gumagamit ang bagong RCC ng internal prefix `/` at mina-mount ito ng host sa `qrc:/mods/<id>/`; ang makasaysayang `/mods/<id>` layout ay tinatanggap lamang kapag ganap na nakapaloob ang namespace sa package. Ang external QML ay tumatakbo sa hiwalay na `QQmlEngine` na may game-scoped facades; binabawasan nito ang privilege ngunit hindi ito process sandbox. Ang durable game state ay para sa `GameSave`, preferences sa `GameSettings`, at ang Official/Verified/Native-L3 trust ay galing sa authoritative YoungLion metadata, hindi sa `manifest.json`. Optional capabilities ang audio at haptics at dapat ligtas ang failure behavior.
+
+## Mga inaasahan sa release at QA
+
+Bago mag-publish, i-verify ang QML/resources, `save → disk → reload → restore`, background/foreground at agarang pagsara matapos ang mahalagang aksyon, runtime language/theme switching, placeholder parity, desktop mouse/keyboard at mobile touch/safe-area, audio/haptics fallback, RCC namespace at trust metadata. Evidence ang CI, static validators, simulators at cross-builds, ngunit hindi kapalit ng QA sa totoong device.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -33,7 +44,7 @@ The game-facing service surface: theme, i18n, save, settings, audio, haptics, in
 - GameSave provides game-state persistence; GameSettings is preference-only.
 - GameAudio/Haptics fail safely when a backend/capability is unavailable.
 - GameInput centralizes actions and physical keyboard handling.
-- GameLifecycle provides pause/resume/background/foreground/save/close boundaries.
+- `Lifecycle` provides pause/resume/background/foreground/save/close boundaries.
 - GameResources and GameLogger are package-scoped.
 
 
@@ -114,3 +125,9 @@ GameEvents     local in-game event bus
 ## Mga kaugnay na pahina
 
 [Home](FIL-Home) · [Getting Started](FIL-Getting-Started) · [User Guide](FIL-User-Guide) · [Architecture](FIL-Architecture) · [Content System](FIL-Content-System) · [Developer Guide](FIL-Developer-Guide) · [Package & SDK](FIL-Package-SDK) · [Host Services](FIL-Host-Services) · [Plugin Levels](FIL-Plugin-Levels) · [Theme & Localization](FIL-Theme-Localization) · [Localization](FIL-Localization) · [Save & Lifecycle](FIL-Save-Lifecycle) · [Save System](FIL-Save-System) · [Publisher Trust & Security](FIL-Trust-Security) · [Security Model](FIL-Security-Model) · [Build & Troubleshooting](FIL-Build-Troubleshooting) · [Testing & QA](FIL-Testing-QA) · [Licensing & Publishing](FIL-Licensing-Publishing) · [FAQ](FIL-FAQ) · [Version 0.7.0](FIL-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Host-Services) · [🌐](Languages)

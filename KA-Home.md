@@ -1,6 +1,7 @@
 # ქართული — LeoMiniGames Wiki
 
-> **ქართული · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 ეს გვერდი დეტალურად აღწერს Home-ს LeoMiniGames v0.7.0-ში და აერთიანებს პრაქტიკულ ნაბიჯებს ზუსტ runtime და package წესებთან.
 
@@ -21,6 +22,21 @@ This page exists so the wiki naming scheme and future translation workflow do no
 - [English documentation](EN-Home)
 - [Languages and coverage](Languages)
 - [Translation guide](Translation-Guide)
+
+
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## ლოკალიზებული კონტრაქტის შეჯამება
+
+v0.7.0-ში მხარდაჭერილი v0.5/v0.6 RCC პაკეტები ძალაში რჩება `api_version`-ის გარეშეც; თანამედროვე პაკეტები `api_version` და `required_capabilities` მნიშვნელობებს ათანხმებენ. ახალი RCC იყენებს შიდა `/` prefix-ს და host მას `qrc:/mods/<id>/` ქვეშ mount-ს უკეთებს; ისტორიული `/mods/<id>` განლაგება მიიღება მხოლოდ მაშინ, როცა namespace სრულად პაკეტშია მოქცეული. გარე QML ცალკე `QQmlEngine`-ში game-scoped facade-ებით მუშაობს; ეს უფლებებს ამცირებს, მაგრამ process sandbox არ არის. მუდმივი game state ინახება `GameSave`-ში, preferences — `GameSettings`-ში, ხოლო Official/Verified/Native-L3 trust მოდის ავტორიტეტული YoungLion metadata-დან და არა `manifest.json`-იდან. Audio და haptics optional capability-ებია და შეცდომისას უსაფრთხოდ უნდა გაითიშოს.
+
+## რელიზისა და QA-ის მოთხოვნები
+
+გამოქვეყნებამდე შეამოწმეთ QML/resources, `save → disk → reload → restore`, background/foreground და მნიშვნელოვანი ოპერაციის შემდეგ დაუყოვნებლივი დახურვა, runtime ენის/თემის შეცვლა, placeholder parity, desktop mouse/keyboard და mobile touch/safe-area, audio/haptics fallback, RCC namespace და trust metadata. CI, static validator, simulator და cross-build მტკიცებულებაა, მაგრამ რეალურ მოწყობილობაზე QA-ს ვერ ცვლის.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -101,3 +117,9 @@ Navigation hub for the v0.7.0 documentation set, language status and the split b
 ## დაკავშირებული გვერდები
 
 [Home](KA-Home) · [Getting Started](KA-Getting-Started) · [User Guide](KA-User-Guide) · [Architecture](KA-Architecture) · [Content System](KA-Content-System) · [Developer Guide](KA-Developer-Guide) · [Package & SDK](KA-Package-SDK) · [Host Services](KA-Host-Services) · [Plugin Levels](KA-Plugin-Levels) · [Theme & Localization](KA-Theme-Localization) · [Localization](KA-Localization) · [Save & Lifecycle](KA-Save-Lifecycle) · [Save System](KA-Save-System) · [Publisher Trust & Security](KA-Trust-Security) · [Security Model](KA-Security-Model) · [Build & Troubleshooting](KA-Build-Troubleshooting) · [Testing & QA](KA-Testing-QA) · [Licensing & Publishing](KA-Licensing-Publishing) · [FAQ](KA-FAQ) · [Version 0.7.0](KA-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Home) · [🌐](Languages)

@@ -1,6 +1,7 @@
 # Localization — Polski — LeoMiniGames v0.7.0
 
-> **Polski · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 Ta strona szczegółowo opisuje Localization w LeoMiniGames v0.7.0. Łączy praktyczne kroki dla użytkowników, programistów, wydawców i opiekunów z dokładnymi regułami runtime i pakietów.
 
@@ -10,9 +11,19 @@ Główna zasada v0.7.0 to zachowanie wspieranej zawartości legacy przy jednocze
 
 Przed uznaniem zmiany za zakończoną należy sprawdzić zachowanie runtime, zasoby, lokalizację, trwałość danych, lifecycle, wejście, audio i odpowiednią ścieżkę pakowania desktop/mobile.
 
-## Zakres i cel
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Zlokalizowane podsumowanie kontraktu
 
-Locale files, key parity, placeholders, fallback behavior, runtime switching and the policy for adding a new application language.
+W v0.7.0 obsługiwane pakiety RCC v0.5/v0.6 pozostają ważne bez `api_version`; nowoczesne pakiety negocjują `api_version` i `required_capabilities`. Nowe RCC używają wewnętrznego prefiksu `/` i są montowane pod `qrc:/mods/<id>/`; historyczny układ `/mods/<id>` jest akceptowany tylko wtedy, gdy namespace jest w pełni ograniczony do pakietu. Zewnętrzny QML działa w osobnym `QQmlEngine` z facade ograniczonymi do gry; redukuje to uprawnienia, ale nie jest sandboxem procesu. Trwały stan gry należy do `GameSave`, preferencje do `GameSettings`, a zaufanie Official/Verified/Native-L3 pochodzi z autorytatywnych metadanych YoungLion, nie z `manifest.json`. Audio i haptics są opcjonalne i muszą bezpiecznie się wyłączać.
+
+## Oczekiwania dotyczące wydania i QA
+
+Przed publikacją sprawdź parsowanie QML i zasoby, `save → disk → reload → restore`, background/foreground i natychmiastowe zamknięcie po ważnej akcji, zmianę języka/motywu w runtime, zgodność placeholderów, mysz/klawiaturę na desktopie oraz touch/safe-area na mobile, fallback audio/haptics, namespace RCC i metadane zaufania. CI, walidatory statyczne, symulatory i cross-buildy są dowodem, lecz nie zastępują QA na rzeczywistym urządzeniu.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -101,3 +112,9 @@ requested locale
 ## Powiązane strony
 
 [Home](PL-Home) · [Getting Started](PL-Getting-Started) · [User Guide](PL-User-Guide) · [Architecture](PL-Architecture) · [Content System](PL-Content-System) · [Developer Guide](PL-Developer-Guide) · [Package & SDK](PL-Package-SDK) · [Host Services](PL-Host-Services) · [Plugin Levels](PL-Plugin-Levels) · [Theme & Localization](PL-Theme-Localization) · [Localization](PL-Localization) · [Save & Lifecycle](PL-Save-Lifecycle) · [Save System](PL-Save-System) · [Publisher Trust & Security](PL-Trust-Security) · [Security Model](PL-Security-Model) · [Build & Troubleshooting](PL-Build-Troubleshooting) · [Testing & QA](PL-Testing-QA) · [Licensing & Publishing](PL-Licensing-Publishing) · [FAQ](PL-FAQ) · [Version 0.7.0](PL-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Localization) · [🌐](Languages)

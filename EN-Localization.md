@@ -1,151 +1,55 @@
-# Localization — English — LeoMiniGames v0.7.0
+# Localization — LeoMiniGames v0.7.0
 
-> **English · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
-This page documents Localization for LeoMiniGames v0.7.0. It combines operational guidance with the exact runtime and package rules that developers, publishers and maintainers need.
+## Application language model
 
-**This language is supported by the v0.7.0 application runtime.**
+`LanguageManager::availableLanguages()` exposes **23** v0.7.0 application languages: `en, az, tr, ru, de, fr, es, pt, it, nl, pl, uk, ar, fa, ja, ko, zh_cn, zh_tw, hi, id, vi, sv, el`.
 
-The main rule in v0.7.0 is to preserve supported legacy content while moving new content toward scoped host services, capability negotiation and explicit validation.
+English is special: the application returns the source string directly for `en`. The QRC bundles **22 non-English JSON translation resources**; an `en.json` source file exists in the repository but is not required by `resources.qrc` for the English UI path. This distinction matters when auditing resource inclusion.
 
-Before a change is considered complete, validate runtime behavior, resources, localization, persistence, lifecycle, input, audio and the relevant desktop/mobile packaging path.
+Application translation coverage is not guaranteed to be 100% for every locale. Missing translations intentionally fall back to the source string. Do not describe “language available in the selector” as “every string is translated.”
 
-## Scope and purpose
+## Host/package i18n
 
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=Localization -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+`GameI18n.text(key, fallback)` resolves requested locale → language base → package default locale → English → explicit fallback/key. Packages declare `locales` and `default_locale` in metadata when needed. Runtime language changes should propagate when the game uses host localization correctly.
 
-# Localization and wiki language model
+## Validation requirements
 
-## Runtime localization
+- valid UTF-8 JSON;
+- key and placeholder parity, especially `%1`-style placeholders;
+- no empty/accidentally boolean translation values;
+- runtime switch without restart/stale fallback;
+- long-text wrapping and narrow mobile layouts;
+- CJK font coverage;
+- RTL direction/layout review for Arabic/Persian and future Hebrew/Urdu;
+- critical UI must have a usable fallback.
 
-`GameI18n` normalizes locale values and uses deterministic fallback:
+## Adding or changing an application language
 
-```text
-requested locale
-→ base language
-→ package default locale
-→ English
-→ explicit fallback/key
-```
+A locale is not complete merely because a JSON file exists. The runtime language list in `LanguageManager`, the QRC resource list, translation data, user-facing language label, fallback behavior and UI layout all need to agree. When a new locale becomes runtime-supported, update `LanguageManager::availableLanguages()` and `isSupported()`, add the JSON resource to `resources/resources.qrc`, validate placeholders and empty values, and exercise a live language switch. Do not add a language selector entry that points to a missing resource. Conversely, a repository translation file that is not reachable from the runtime resource path is not proof of active UI support.
 
-Runtime language changes should propagate when games use the host service correctly.
+Locale normalization converts `-` to `_`, lower-cases the value, maps Chinese variants to `zh_cn` or `zh_tw`, and otherwise reduces longer locale strings to the two-letter language prefix. That behavior should be considered when naming new runtime locales; region-specific support outside the explicit Chinese handling requires source changes rather than documentation-only aliases.
 
-## Application locale files
+## Package localization
 
-The current v0.7.0 repository contains 23 locale files:
+Game/mod packages own their own `i18n/<locale>.json` content and declare `locales`/`default_locale` where appropriate. A package should not assume that the host locale file contains game strings. Keep placeholders stable across package translations and treat missing package translations as a fallback case, not as a crash condition. A game that caches translated strings once at startup can become stale after a runtime language change; bindings or refresh hooks must be designed accordingly.
 
-`ar, az, de, el, en, es, fa, fr, hi, id, it, ja, ko, nl, pl, pt, ru, sv, tr, uk, vi, zh_cn, zh_tw`.
+## Layout and script QA
 
-Coverage is not identical across every string. Validators should report missing keys rather than filling them with fake translated text.
+Translation QA includes presentation, not only text equality. Test narrow Android widths, high-DPI desktop, long German/Russian strings, CJK line breaking and font coverage, and bidirectional/RTL punctuation and alignment. Arabic and Persian are already runtime languages, so RTL issues are current v0.7.0 concerns rather than only future work. Planned Hebrew and Urdu documentation must not be described as runtime language support until the application source actually exposes them.
 
-## Package rules
+## Failure modes to detect
 
-- keep user-visible strings in localization resources;
-- keep placeholders such as `%1` consistent;
-- test long strings and wrapping;
-- test CJK, Cyrillic and RTL where relevant;
-- do not assume `GameI18n` is initialized before every QML binding unless the host contract guarantees it;
-- provide a real fallback string for critical UI.
+Typical defects include a locale present in one list but absent from QRC, placeholder loss (`%1`, `%2`), a JSON boolean where a string was expected, untranslated values copied from another locale, hardcoded QML text bypassing `Lang`/`GameI18n`, and a fallback that never refreshes after `languageChanged`. Wiki translation completeness is a separate concern from application translation completeness; both must be reported independently.
 
-## Wiki localization
+## Wiki localization policy
 
-The wiki deliberately does **not** mirror the application locale files one-for-one at full coverage. English is canonical. Page filenames use stable IDs:
+The wiki currently maintains a **complete draft 20-page core matrix** for 41 documentation languages. Twenty-three correspond to v0.7.0 runtime languages; eighteen are documentation-ready candidates whose application support is explicitly marked planned. Exact API names, paths, manifest keys and trust identifiers remain canonical and are not translated into different symbols. Non-English prose is a complete draft and remains open to native-speaker editorial review.
 
-```text
-EN-Architecture.md
-TR-Architecture.md
-AZ-Architecture.md
-```
+## Canonical sources
 
-The heading may be translated; the page ID is not. Missing translations link to English. This allows new languages to be added without rebuilding the entire navigation system.
-
-Use `tools/add_language.py` to scaffold a new language and `tools/validate_wiki.py` to verify links and language registry consistency.
-
-<!-- LMG-WIKI-EXPANDED-V3 -->
-
-## Practical workflow
-
-1. Choose a canonical source string/key.
-2. Add the locale file with the correct code.
-3. Run i18n validation for JSON, parity and placeholders.
-4. Test runtime switching without restart.
-5. Test narrow mobile width, desktop scaling and fallback for intentionally missing strings.
-
-## Exact v0.7.0 contract
-
-Locale files, key parity, placeholders, fallback behavior, runtime switching and the policy for adding a new application language.
-
-- Host locale JSON lives under resources/i18n; package locale JSON lives inside the package i18n directory.
-- User-visible text should not be hardcoded in QML when it belongs to GameI18n.
-- Placeholder count/order must remain compatible.
-- New languages require key parity, font coverage, layout testing and preferably native review.
-- RTL languages require directionality and mixed-script testing.
-
-
-### Runtime invariants
-
-| Area | v0.7.0 invariant |
-| --- | --- |
-| Package compatibility | Supported v0.5/v0.6 RCC packages are not rejected merely for missing v0.7 metadata. |
-| Modern package API | `api_version` / `required_capabilities` participate in negotiation; unknown hard requirements produce a readable incompatibility result. |
-| RCC mount | Canonical internal prefix `/` is mounted below `qrc:/mods/<id>/`; legacy `/mods/<id>` is compatibility-only and namespace-contained. |
-| External QML | Runs in a separate `QQmlEngine` with game-scoped service facades. This is privilege reduction, not a process sandbox. |
-| Persistence | `GameSave` handles game state; `GameSettings` handles preferences; lifecycle background/close paths are durability boundaries. |
-| Theme / i18n | Games should consume host theme/i18n services. Missing translations use deterministic fallback; theme changes should propagate through bindings. |
-| Trust | `official`, `verified`, `native` or `plugin_level` values inside `manifest.json` cannot create authoritative trust. |
-| Native/L3 | Separate reviewed path; not automatically allowed by license, manifest or source availability. |
-| Optional hardware/backend | Audio/haptics capability failure must be non-fatal. |
-| QA | Static validation and CI build success do not equal real-device verification. |
-
-
-```text
-requested locale
-  -> language base
-  -> plugin default locale
-  -> English
-  -> explicit fallback / key
-```
-
-
-## Compatibility and failure cases
-
-- A file existing does not prove translation completeness.
-- Do not translate identifiers used as program keys.
-- CJK and RTL require rendering/layout checks beyond JSON validation.
-
-### Practical release gates
-
-- The package/application must parse and load without QML syntax, missing-resource or invalid-property errors.
-- A state-changing action must survive `save -> disk -> reload -> restore` when that state is documented as persistent.
-- Runtime language changes must not leave stale fallback text, placeholder mismatches or clipped critical controls.
-- Theme changes must not modify gameplay rules or require private application QML imports.
-- Audio/haptics failures must degrade gracefully; they must not crash the game or block gameplay.
-- Background/foreground and immediate close after an important transaction must not lose committed progress.
-- Desktop input and mobile touch/swipe/drag paths must remain usable; safe areas and high-DPI layouts must be checked.
-- Old supported RCC packages must remain loadable through compatibility adapters unless they relied on unsupported/private host internals.
-
-## Release checklist
-
-- [ ] v0.7.0 version scope is stated.
-- [ ] Package/runtime identity and entry point are valid.
-- [ ] QRC/RCC resources exist at the paths referenced by QML/manifest.
-- [ ] User-visible strings use the localization system and placeholders are preserved.
-- [ ] Persistent fields have both write and restore paths.
-- [ ] Lifecycle/background/close persistence was exercised.
-- [ ] Theme aliases and runtime theme switching were checked.
-- [ ] Audio/haptics capability failure is safe.
-- [ ] Mouse/keyboard and touch/mobile controls were reviewed where applicable.
-- [ ] Publisher/trust claims come from authoritative metadata, not local manifest text.
-- [ ] Static validator results are not presented as physical-device verification.
-
-## Canonical repository references
-
-- [`README.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/main/README.md)
-- [`resources/i18n`](https://github.com/YoungLionOrganization/LeoMiniGames/tree/main/resources/i18n)
-
-> API names, manifest keys, file formats and trust semantics are canonical in the repository source. If a translation conflicts with source, the source contract wins.
-
-## Related pages
-
-[Home](EN-Home) · [Getting Started](EN-Getting-Started) · [User Guide](EN-User-Guide) · [Architecture](EN-Architecture) · [Content System](EN-Content-System) · [Developer Guide](EN-Developer-Guide) · [Package & SDK](EN-Package-SDK) · [Host Services](EN-Host-Services) · [Plugin Levels](EN-Plugin-Levels) · [Theme & Localization](EN-Theme-Localization) · [Localization](EN-Localization) · [Save & Lifecycle](EN-Save-Lifecycle) · [Save System](EN-Save-System) · [Publisher Trust & Security](EN-Trust-Security) · [Security Model](EN-Security-Model) · [Build & Troubleshooting](EN-Build-Troubleshooting) · [Testing & QA](EN-Testing-QA) · [Licensing & Publishing](EN-Licensing-Publishing) · [FAQ](EN-FAQ) · [Version 0.7.0](EN-Version-0.7.0)
+- [`src/core/LanguageManager.cpp`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/f340c22db5bab6b6a3a99d58b891294adec5d15a/src/core/LanguageManager.cpp)
+- [`resources/resources.qrc`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/f340c22db5bab6b6a3a99d58b891294adec5d15a/resources/resources.qrc)
+- [`resources/i18n/`](https://github.com/YoungLionOrganization/LeoMiniGames/tree/f340c22db5bab6b6a3a99d58b891294adec5d15a/resources/i18n)

@@ -1,6 +1,7 @@
 # Build & Troubleshooting — Српски — LeoMiniGames v0.7.0
 
-> **Српски · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Ова страница детаљно документује Build & Troubleshooting за LeoMiniGames v0.7.0 и спаја практичне кораке са тачним runtime и package правилима.
 
@@ -10,9 +11,19 @@
 
 Пре него што се промена сматра завршеном, проверите runtime понашање, ресурсе, localization, persistence, lifecycle, input, audio и одговарајући desktop/mobile packaging.
 
-## Обим и сврха
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Локализовани сажетак уговора
 
-CMake/Qt requirements, desktop/mobile packaging, common runtime failures, Android signing and the distinction between CI build success and real-device QA.
+У v0.7.0 подржани v0.5/v0.6 RCC пакети остају важећи и без `api_version`; модерни пакети преговарају `api_version` и `required_capabilities`. Нови RCC користи интерни prefix `/` и host га mount-ује под `qrc:/mods/<id>/`; историјски layout `/mods/<id>` прихвата се само када је namespace потпуно ограничен на пакет. Спољни QML ради у засебном `QQmlEngine` са game-scoped facade-ама; то смањује привилегије, али није process sandbox. Трајно стање игре припада `GameSave`, подешавања `GameSettings`, а Official/Verified/Native-L3 trust долази из ауторитативног YoungLion metadata, не из `manifest.json`. Audio и haptics су optional capabilities и морају безбедно да откажу.
+
+## Захтеви за release и QA
+
+Пре објављивања проверите QML/resources, `save → disk → reload → restore`, background/foreground и тренутно затварање после важне радње, runtime промену језика/теме, placeholder parity, desktop mouse/keyboard и mobile touch/safe-area, audio/haptics fallback, RCC namespace и trust metadata. CI, static validators, simulator и cross-build су докази, али не замењују QA на стварном уређају.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -106,3 +117,9 @@ python3 tools/validate_v070.py
 ## Повезане странице
 
 [Home](SR-Home) · [Getting Started](SR-Getting-Started) · [User Guide](SR-User-Guide) · [Architecture](SR-Architecture) · [Content System](SR-Content-System) · [Developer Guide](SR-Developer-Guide) · [Package & SDK](SR-Package-SDK) · [Host Services](SR-Host-Services) · [Plugin Levels](SR-Plugin-Levels) · [Theme & Localization](SR-Theme-Localization) · [Localization](SR-Localization) · [Save & Lifecycle](SR-Save-Lifecycle) · [Save System](SR-Save-System) · [Publisher Trust & Security](SR-Trust-Security) · [Security Model](SR-Security-Model) · [Build & Troubleshooting](SR-Build-Troubleshooting) · [Testing & QA](SR-Testing-QA) · [Licensing & Publishing](SR-Licensing-Publishing) · [FAQ](SR-FAQ) · [Version 0.7.0](SR-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Build-Troubleshooting) · [🌐](Languages)

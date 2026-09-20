@@ -1,6 +1,7 @@
 # Security Model — Čeština — LeoMiniGames v0.7.0
 
-> **Čeština · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Tato stránka podrobně dokumentuje Security Model pro LeoMiniGames v0.7.0 a spojuje praktické kroky s přesnými pravidly runtime a balíčků.
 
@@ -10,9 +11,19 @@ Hlavním pravidlem je zachovat podporovaný legacy obsah a nový obsah směřova
 
 Před dokončením změny ověřte runtime chování, zdroje, lokalizaci, persistence, lifecycle, input, audio a příslušné desktop/mobile balení.
 
-## Rozsah a účel
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Lokalizované shrnutí kontraktu
 
-Detailed threat boundaries for RCC namespaces, external QML, network, native plugins, save/state, audio and diagnostics.
+Ve v0.7.0 zůstávají podporované balíčky RCC v0.5/v0.6 platné i bez `api_version`; moderní balíčky vyjednávají `api_version` a `required_capabilities`. Nové RCC používají interní prefix `/` a host je připojuje pod `qrc:/mods/<id>/`; historické rozložení `/mods/<id>` je přijato jen tehdy, když je namespace zcela uzavřen v balíčku. Externí QML běží v samostatném `QQmlEngine` s game-scoped facades; omezuje to oprávnění, ale nejde o process sandbox. Trvalý stav patří do `GameSave`, preference do `GameSettings` a důvěra Official/Verified/Native-L3 pochází z autoritativních YoungLion metadata, nikoli z `manifest.json`. Audio a haptics jsou volitelné capabilities a musí selhat bezpečně.
+
+## Požadavky na release a QA
+
+Před publikací ověřte QML/resources, `save → disk → reload → restore`, background/foreground a okamžité zavření po důležité akci, runtime změnu jazyka/tématu, placeholder parity, desktop mouse/keyboard a mobile touch/safe-area, fallback audio/haptics, RCC namespace a trust metadata. CI, statické validátory, simulátory a cross-build jsou důkazem, ale nenahrazují QA na reálném zařízení.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -95,3 +106,9 @@ Detailed threat boundaries for RCC namespaces, external QML, network, native plu
 ## Související stránky
 
 [Home](CS-Home) · [Getting Started](CS-Getting-Started) · [User Guide](CS-User-Guide) · [Architecture](CS-Architecture) · [Content System](CS-Content-System) · [Developer Guide](CS-Developer-Guide) · [Package & SDK](CS-Package-SDK) · [Host Services](CS-Host-Services) · [Plugin Levels](CS-Plugin-Levels) · [Theme & Localization](CS-Theme-Localization) · [Localization](CS-Localization) · [Save & Lifecycle](CS-Save-Lifecycle) · [Save System](CS-Save-System) · [Publisher Trust & Security](CS-Trust-Security) · [Security Model](CS-Security-Model) · [Build & Troubleshooting](CS-Build-Troubleshooting) · [Testing & QA](CS-Testing-QA) · [Licensing & Publishing](CS-Licensing-Publishing) · [FAQ](CS-FAQ) · [Version 0.7.0](CS-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Security-Model) · [🌐](Languages)

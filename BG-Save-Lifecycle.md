@@ -1,6 +1,7 @@
 # Save & Lifecycle — Български — LeoMiniGames v0.7.0
 
-> **Български · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Тази страница описва подробно Save & Lifecycle за LeoMiniGames v0.7.0 и съчетава практически стъпки с точните правила за runtime и пакети.
 
@@ -10,9 +11,19 @@
 
 Преди промяната да се счита за завършена, проверете runtime поведението, ресурсите, локализацията, persistence, lifecycle, input, audio и съответното desktop/mobile пакетиране.
 
-## Обхват и цел
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Локализирано резюме на договора
 
-Durable state across autosave, important actions, background/foreground, close/unload and offline progression without mixing settings and save data.
+В v0.7.0 поддържаните v0.5/v0.6 RCC пакети остават валидни дори без `api_version`; модерните пакети договарят `api_version` и `required_capabilities`. Новите RCC използват вътрешен префикс `/` и се монтират под `qrc:/mods/<id>/`; историческият layout `/mods/<id>` се приема само когато namespace е изцяло ограничен в пакета. Външният QML работи в отделен `QQmlEngine` с game-scoped facades; това намалява привилегиите, но не е process sandbox. Постоянното състояние използва `GameSave`, предпочитанията `GameSettings`, а доверие Official/Verified/Native-L3 идва от авторитетни YoungLion metadata, не от `manifest.json`. Audio и haptics са незадължителни capabilities и трябва да отказват безопасно.
+
+## Изисквания за release и QA
+
+Преди публикуване проверете QML/resources, `save → disk → reload → restore`, background/foreground и незабавно затваряне след важна операция, runtime смяна на език/тема, placeholder parity, desktop mouse/keyboard и mobile touch/safe-area, fallback за audio/haptics, RCC namespace и trust metadata. CI, статични validators, simulator и cross-build са доказателства, но не заменят QA на реално устройство.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -94,3 +105,9 @@ Durable state across autosave, important actions, background/foreground, close/u
 ## Свързани страници
 
 [Home](BG-Home) · [Getting Started](BG-Getting-Started) · [User Guide](BG-User-Guide) · [Architecture](BG-Architecture) · [Content System](BG-Content-System) · [Developer Guide](BG-Developer-Guide) · [Package & SDK](BG-Package-SDK) · [Host Services](BG-Host-Services) · [Plugin Levels](BG-Plugin-Levels) · [Theme & Localization](BG-Theme-Localization) · [Localization](BG-Localization) · [Save & Lifecycle](BG-Save-Lifecycle) · [Save System](BG-Save-System) · [Publisher Trust & Security](BG-Trust-Security) · [Security Model](BG-Security-Model) · [Build & Troubleshooting](BG-Build-Troubleshooting) · [Testing & QA](BG-Testing-QA) · [Licensing & Publishing](BG-Licensing-Publishing) · [FAQ](BG-FAQ) · [Version 0.7.0](BG-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Save-Lifecycle) · [🌐](Languages)

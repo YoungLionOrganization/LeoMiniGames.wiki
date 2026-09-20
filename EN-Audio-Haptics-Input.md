@@ -1,34 +1,39 @@
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=Audio-Haptics-Input -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+# Audio, Haptics and Input — LeoMiniGames v0.7.0
 
-# Audio, haptics and input
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+
+These services are gameplay feedback/input facilities, not reasons for a game to crash when a platform backend is missing.
 
 ## Audio
 
-Qt Multimedia is optional. `GameAudio` is the package-facing abstraction and supports effects, music, preload, pause/resume and grouped volume.
+Qt Multimedia is **optional at configure time** in the root CMake build. When `Qt6::Multimedia` is present, the host links it and exposes audio capability. When absent, the build uses a silent fallback instead of making the whole application unbuildable.
 
-A game must not crash because a backend, codec or platform audio path is unavailable. Avoid assuming an RCC/external-file URL that works on desktop will behave identically on Android/iOS.
+Modern external packages use `GameAudio`; legacy packages can use the scoped `Audio` compatibility facade. `GameAudio` covers effects, preload, music, pause/resume and volume groups such as SFX/Music/UI/Ambient. External packages should use package-scoped/named resources; arbitrary host filesystem/network audio is not an external API privilege.
+
+Audio objects are intended to be lazy/bounded. A failed decoder/backend, missing optional sound, muted group or unsupported platform must degrade to silent gameplay, not a fatal QML/runtime state.
 
 ## Haptics
 
-Use the host `Haptics` service. Unsupported platforms or missing vibrator capability should be a no-op, not a fatal error. Haptics should reinforce meaningful feedback rather than fire continuously.
+`Haptics.light()`, `medium()`, `heavy()` and `pulse(level)` are optional feedback. Unsupported hardware/platform behavior is a safe no-op. Do not make game progression depend on vibration availability.
 
 ## Input
 
-Use action-oriented `GameInput` where possible. Standard actions include movement, jump, fire and pause.
+`GameInput` is action-based: games should respond to actions rather than scattering platform/layout-specific key assumptions throughout QML. Standard actions include directional movement, jump, fire and pause. Arrow keys remain logical fallbacks and physical WASD handling is centralized for keyboard-layout robustness.
 
-Desktop expectations:
-- mouse;
-- keyboard;
-- arrows and logical actions;
-- keyboard-layout-safe handling for common movement controls.
+Desktop QA should cover mouse and keyboard. Mobile QA should cover the genre-appropriate tap, long-press, swipe, drag, virtual action pad or joystick path. Input during transitions/animations must not leave state half-applied.
 
-Mobile expectations:
-- tap/swipe/drag;
-- adequate touch targets;
-- safe-area aware controls;
-- input disabled or gated during transitions when double actions could corrupt state.
+## Viewport and touch
 
-## Responsive behavior
+Use `Viewport` safe geometry/density/orientation information instead of assuming fixed dimensions at `Component.onCompleted`. Touch targets, safe areas, text growth and high DPI are part of input usability.
 
-Do not tune controls for one reference resolution. Test small phones, wide desktop windows, high DPI and long localized labels.
+## Lifecycle integration
+
+On application background/inactive/suspended states the host pauses lifecycle/audio and forces save safety paths; foreground resumes them. A game must tolerate pause/resume without duplicate timers, audio storms or stale input state.
+
+## Cross-platform QA matrix
+
+- **Windows/Linux/macOS:** keyboard focus, mouse hover/press, audio backend/device changes.
+- **Android/iOS/iPadOS:** touch size, gestures, safe area, lifecycle/background, haptics capability.
+- **All:** muted audio, missing optional resource, rapid open/close, repeated pause/resume, language/theme change during gameplay.
+
+See the pinned [`docs/PLUGIN_API.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/f340c22db5bab6b6a3a99d58b891294adec5d15a/docs/PLUGIN_API.md) for the current callable surface; note that its title still says 0.6 even though the service set is used by the v0.7 runtime. The wiki records the current source behavior rather than treating that historical heading as a new API version boundary.

@@ -1,23 +1,25 @@
-# Language Expansion Policy — LeoMiniGames v0.7.0
+# Language Expansion Policy
 
-The application source is the authority for what languages are actually supported by v0.7.0. Wiki planning must never turn a future translation target into a false runtime-support claim.
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
 
-## Current support
+Documentation can prepare a language before the application runtime supports it, but the two states are intentionally separate.
 
-The v0.7.0 resource tree contains **23 application locales**. Every one of those locales has complete core wiki parity in this package.
+## Runtime admission criteria
 
-## Planned candidates
+A new application language requires source integration, not only a Wiki page: language code/name in `LanguageManager`, supported-code handling, QRC translation resource, valid JSON, key/placeholder review, runtime switching, UI layout/font testing and appropriate RTL/CJK checks. The change must also preserve English/source fallback.
 
-The planned set expands coverage without changing v0.7.0 runtime claims. Selection is based on a mix of user reach, regional relevance to the YoungLion ecosystem, script/layout diversity and practical QA value. It includes:
+## Documentation admission criteria
 
-- Central/Eastern Europe: Bulgarian, Czech, Hungarian, Romanian, Slovak, Serbian.
-- Northern Europe: Danish, Finnish, Norwegian Bokmål.
-- Caucasus/Central Asia: Georgian, Kazakh, Uzbek.
-- Middle East/RTL: Hebrew and Urdu.
-- South/Southeast Asia: Bengali, Malay, Thai and Filipino.
+A documentation language receives all 20 core page IDs, a language Home, explicit runtime-support status, source-pinned technical semantics and no fake placeholder pages. A language can be `planned-not-v0.7.0` while its Wiki documentation is complete draft.
 
-Before any planned locale becomes a supported app locale it needs actual application resources, key/placeholder parity, font coverage, layout testing, runtime language switching and native-speaker review where possible. RTL languages additionally require directionality and mixed LTR/RTL testing.
+## Locale naming
 
-## Do not grow without policy
+Current runtime normalizes dashes to underscores, lower-cases values, maps Chinese variants to `zh_cn`/`zh_tw`, and generally reduces other longer locale values to a two-letter prefix. Region-specific expansion outside that model requires code design, not only renaming Wiki files.
 
-Adding every language as a stub makes the wiki noisy and creates maintenance debt. New planned locales should be added when there is a realistic path to application support or a meaningful documentation audience.
+## Promotion from planned to runtime-supported
+
+Update source first, verify build/resource inclusion and runtime behavior, then change Wiki/config status. Do not promote status based on intent or a translation file that is not actually wired into the application.
+
+## Removal/deprecation
+
+Removing a language should consider saved user preference, fallback behavior, package locales and historical docs. Prefer a migration/fallback path rather than leaving users stuck on an unsupported locale code.

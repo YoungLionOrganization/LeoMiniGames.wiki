@@ -1,6 +1,7 @@
 # Localization — Oʻzbekcha — LeoMiniGames v0.7.0
 
-> **Oʻzbekcha · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Bu sahifa LeoMiniGames v0.7.0 uchun Localization mavzusini batafsil hujjatlashtiradi va amaliy qadamlarni aniq runtime hamda package qoidalari bilan birlashtiradi.
 
@@ -10,9 +11,19 @@ Asosiy tamoyil qoʻllab-quvvatlanadigan legacy kontentni saqlash va yangi konten
 
 Oʻzgarish tugallangan deb hisoblanishidan oldin runtime xatti-harakati, resources, localization, persistence, lifecycle, input, audio va tegishli desktop/mobile packaging yoʻlini tekshiring.
 
-## Qamrov va maqsad
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Mahalliylashtirilgan shartnoma xulosasi
 
-Locale files, key parity, placeholders, fallback behavior, runtime switching and the policy for adding a new application language.
+v0.7.0 da qo‘llab-quvvatlanadigan v0.5/v0.6 RCC paketlari `api_version` bo‘lmasa ham haqiqiy qoladi; zamonaviy paketlar `api_version` va `required_capabilities` orqali kelishadi. Yangi RCC ichki `/` prefiksidan foydalanadi va host ularni `qrc:/mods/<id>/` ostiga mount qiladi; tarixiy `/mods/<id>` layout faqat namespace to‘liq paket ichida cheklanganda qabul qilinadi. Tashqi QML alohida `QQmlEngine` ichida game-scoped facade bilan ishlaydi; bu imtiyozlarni kamaytiradi, ammo process sandbox emas. Doimiy game state `GameSave`, preferences `GameSettings` orqali boshqariladi, Official/Verified/Native-L3 trust esa `manifest.json`dan emas, vakolatli YoungLion metadata’dan keladi. Audio va haptics optional capability bo‘lib, xatoda xavfsiz o‘chishi kerak.
+
+## Release va QA talablari
+
+Nashrdan oldin QML/resources, `save → disk → reload → restore`, background/foreground va muhim amaldan keyingi darhol yopilish, runtime til/tema almashinuvi, placeholder parity, desktop mouse/keyboard va mobile touch/safe-area, audio/haptics fallback, RCC namespace va trust metadata tekshirilishi kerak. CI, static validator, simulator va cross-build dalil beradi, ammo real qurilma QA o‘rnini bosmaydi.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -101,3 +112,9 @@ requested locale
 ## Bogʻliq sahifalar
 
 [Home](UZ-Home) · [Getting Started](UZ-Getting-Started) · [User Guide](UZ-User-Guide) · [Architecture](UZ-Architecture) · [Content System](UZ-Content-System) · [Developer Guide](UZ-Developer-Guide) · [Package & SDK](UZ-Package-SDK) · [Host Services](UZ-Host-Services) · [Plugin Levels](UZ-Plugin-Levels) · [Theme & Localization](UZ-Theme-Localization) · [Localization](UZ-Localization) · [Save & Lifecycle](UZ-Save-Lifecycle) · [Save System](UZ-Save-System) · [Publisher Trust & Security](UZ-Trust-Security) · [Security Model](UZ-Security-Model) · [Build & Troubleshooting](UZ-Build-Troubleshooting) · [Testing & QA](UZ-Testing-QA) · [Licensing & Publishing](UZ-Licensing-Publishing) · [FAQ](UZ-FAQ) · [Version 0.7.0](UZ-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Localization) · [🌐](Languages)

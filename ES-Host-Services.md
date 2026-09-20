@@ -1,6 +1,7 @@
 # Host Services — Español — LeoMiniGames v0.7.0
 
-> **Español · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 Esta página documenta en detalle Host Services para LeoMiniGames v0.7.0. Combina pasos prácticos para usuarios, desarrolladores, publicadores y mantenedores con las reglas exactas de ejecución y empaquetado.
 
@@ -10,9 +11,19 @@ La regla principal de v0.7.0 es conservar el contenido heredado compatible mient
 
 Antes de considerar un cambio terminado deben verificarse el comportamiento en ejecución, recursos, localización, persistencia, ciclo de vida, entrada, audio y empaquetado de escritorio/móvil.
 
-## Alcance y objetivo
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Resumen localizado del contrato
 
-The game-facing service surface: theme, i18n, save, settings, audio, haptics, input, lifecycle, stats, achievements, resources, logging, events, random and clock.
+En v0.7.0, los paquetes RCC v0.5/v0.6 compatibles siguen siendo válidos aunque no declaren `api_version`; los paquetes modernos negocian `api_version` y `required_capabilities`. Los RCC nuevos usan el prefijo interno `/` y el host los monta en `qrc:/mods/<id>/`; el layout histórico `/mods/<id>` solo se acepta si el namespace queda totalmente contenido. El QML externo se ejecuta en un `QQmlEngine` separado con facades limitadas al juego; esto reduce privilegios, pero no es un sandbox de proceso. El estado persistente usa `GameSave`, las preferencias `GameSettings`, y la confianza Official/Verified/Native-L3 procede de metadatos autoritativos de YoungLion, no de `manifest.json`. Audio y hápticos son capacidades opcionales y deben fallar de forma segura.
+
+## Expectativas de publicación y QA
+
+Antes de publicar, hay que verificar parseo QML y recursos, `save → disk → reload → restore`, background/foreground y cierre inmediato tras operaciones importantes, cambio de idioma/tema en runtime, paridad de placeholders, rutas de ratón/teclado desktop y touch/safe-area móvil, fallback de audio/hápticos, namespace RCC y metadatos de confianza. CI, validadores estáticos, simuladores y cross-builds aportan evidencia, pero no sustituyen QA en dispositivos reales.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -33,7 +44,7 @@ The game-facing service surface: theme, i18n, save, settings, audio, haptics, in
 - GameSave provides game-state persistence; GameSettings is preference-only.
 - GameAudio/Haptics fail safely when a backend/capability is unavailable.
 - GameInput centralizes actions and physical keyboard handling.
-- GameLifecycle provides pause/resume/background/foreground/save/close boundaries.
+- `Lifecycle` provides pause/resume/background/foreground/save/close boundaries.
 - GameResources and GameLogger are package-scoped.
 
 
@@ -114,3 +125,9 @@ GameEvents     local in-game event bus
 ## Páginas relacionadas
 
 [Home](ES-Home) · [Getting Started](ES-Getting-Started) · [User Guide](ES-User-Guide) · [Architecture](ES-Architecture) · [Content System](ES-Content-System) · [Developer Guide](ES-Developer-Guide) · [Package & SDK](ES-Package-SDK) · [Host Services](ES-Host-Services) · [Plugin Levels](ES-Plugin-Levels) · [Theme & Localization](ES-Theme-Localization) · [Localization](ES-Localization) · [Save & Lifecycle](ES-Save-Lifecycle) · [Save System](ES-Save-System) · [Publisher Trust & Security](ES-Trust-Security) · [Security Model](ES-Security-Model) · [Build & Troubleshooting](ES-Build-Troubleshooting) · [Testing & QA](ES-Testing-QA) · [Licensing & Publishing](ES-Licensing-Publishing) · [FAQ](ES-FAQ) · [Version 0.7.0](ES-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Host-Services) · [🌐](Languages)

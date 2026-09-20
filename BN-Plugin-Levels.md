@@ -1,6 +1,7 @@
 # Plugin Levels — বাংলা — LeoMiniGames v0.7.0
 
-> **বাংলা · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 এই পৃষ্ঠায় LeoMiniGames v0.7.0-এর Plugin Levels বিস্তারিতভাবে নথিভুক্ত করা হয়েছে এবং ব্যবহারিক ধাপের সঙ্গে সঠিক runtime ও package নিয়ম একত্র করা হয়েছে।
 
@@ -10,9 +11,19 @@
 
 পরিবর্তন সম্পূর্ণ ধরার আগে runtime আচরণ, resources, localization, persistence, lifecycle, input, audio এবং সংশ্লিষ্ট desktop/mobile packaging পথ যাচাই করুন।
 
-## পরিধি ও উদ্দেশ্য
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## স্থানীয়কৃত চুক্তির সারাংশ
 
-Practical capability scope for Level 1 legacy/basic RCC, Level 2 modern RCC and reviewed Level 3 native extensions.
+v0.7.0-এ সমর্থিত v0.5/v0.6 RCC প্যাকেজে `api_version` না থাকলেও সেগুলো বৈধ থাকে; আধুনিক প্যাকেজ `api_version` ও `required_capabilities` নিয়ে negotiation করে। নতুন RCC অভ্যন্তরীণ prefix `/` ব্যবহার করে এবং host এগুলোকে `qrc:/mods/<id>/`-এর নিচে mount করে; পুরোনো `/mods/<id>` layout কেবল namespace সম্পূর্ণভাবে প্যাকেজের মধ্যে সীমাবদ্ধ থাকলে গ্রহণ করা হয়। External QML আলাদা `QQmlEngine`-এ game-scoped facade দিয়ে চলে; এতে privilege কমে, তবে এটি process sandbox নয়। স্থায়ী game state `GameSave`, preferences `GameSettings`-এ থাকে; Official/Verified/Native-L3 trust `manifest.json` থেকে আসে না, authoritative YoungLion metadata থেকে আসে। Audio ও haptics optional capability এবং failure হলে নিরাপদভাবে degrade করতে হবে।
+
+## Release ও QA প্রত্যাশা
+
+প্রকাশের আগে QML/resources, `save → disk → reload → restore`, background/foreground এবং গুরুত্বপূর্ণ action-এর পর সঙ্গে সঙ্গে close, runtime language/theme switching, placeholder parity, desktop mouse/keyboard ও mobile touch/safe-area, audio/haptics fallback, RCC namespace এবং trust metadata যাচাই করুন। CI, static validator, simulator ও cross-build প্রমাণ দেয়, কিন্তু real-device QA-এর বিকল্প নয়।
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -92,3 +103,9 @@ Practical capability scope for Level 1 legacy/basic RCC, Level 2 modern RCC and 
 ## সম্পর্কিত পৃষ্ঠা
 
 [Home](BN-Home) · [Getting Started](BN-Getting-Started) · [User Guide](BN-User-Guide) · [Architecture](BN-Architecture) · [Content System](BN-Content-System) · [Developer Guide](BN-Developer-Guide) · [Package & SDK](BN-Package-SDK) · [Host Services](BN-Host-Services) · [Plugin Levels](BN-Plugin-Levels) · [Theme & Localization](BN-Theme-Localization) · [Localization](BN-Localization) · [Save & Lifecycle](BN-Save-Lifecycle) · [Save System](BN-Save-System) · [Publisher Trust & Security](BN-Trust-Security) · [Security Model](BN-Security-Model) · [Build & Troubleshooting](BN-Build-Troubleshooting) · [Testing & QA](BN-Testing-QA) · [Licensing & Publishing](BN-Licensing-Publishing) · [FAQ](BN-FAQ) · [Version 0.7.0](BN-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Plugin-Levels) · [🌐](Languages)

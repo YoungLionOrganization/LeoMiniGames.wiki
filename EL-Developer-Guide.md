@@ -1,6 +1,7 @@
 # Οδηγός προγραμματιστή — LeoMiniGames v0.7.0
 
-> **Ελληνικά · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 Αυτή η σελίδα τεκμηριώνει αναλυτικά το Developer Guide για το LeoMiniGames v0.7.0. Συνδυάζει πρακτικά βήματα για χρήστες, προγραμματιστές, publishers και maintainers με τους ακριβείς κανόνες runtime και πακέτων.
 
@@ -37,6 +38,21 @@
 - [Πακέτα και SDK](EL-Package-SDK)
 - [Θέματα και τοπικοποίηση](EL-Theme-Localization)
 - [Αποθήκευση και κύκλος ζωής](EL-Save-Lifecycle)
+
+
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Τοπικοποιημένη σύνοψη συμβολαίου
+
+Στην v0.7.0, τα υποστηριζόμενα πακέτα RCC v0.5/v0.6 παραμένουν έγκυρα χωρίς `api_version`, ενώ τα σύγχρονα πακέτα διαπραγματεύονται `api_version` και `required_capabilities`. Τα νέα RCC χρησιμοποιούν εσωτερικό prefix `/` και γίνονται mount κάτω από `qrc:/mods/<id>/`· το ιστορικό `/mods/<id>` γίνεται δεκτό μόνο όταν το namespace παραμένει πλήρως περιορισμένο. Το εξωτερικό QML εκτελείται σε ξεχωριστό `QQmlEngine` με game-scoped facades· αυτό μειώνει τα προνόμια αλλά δεν είναι process sandbox. Η μόνιμη κατάσταση ανήκει στο `GameSave`, οι προτιμήσεις στο `GameSettings`, και η εμπιστοσύνη Official/Verified/Native-L3 προέρχεται από έγκυρα YoungLion metadata, όχι από το `manifest.json`. Audio και haptics είναι προαιρετικά capabilities και πρέπει να αποτυγχάνουν με ασφάλεια.
+
+## Απαιτήσεις release και QA
+
+Πριν από δημοσίευση ελέγξτε QML/resources, `save → disk → reload → restore`, background/foreground και άμεσο κλείσιμο μετά από σημαντική ενέργεια, αλλαγή γλώσσας/θέματος σε runtime, parity placeholders, desktop mouse/keyboard και mobile touch/safe-area, fallback audio/haptics, RCC namespace και trust metadata. CI, static validators, simulators και cross-builds είναι τεκμήρια, αλλά δεν αντικαθιστούν QA σε πραγματική συσκευή.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -133,3 +149,9 @@ color: GameTheme.color("alias.text.primary")
 ## Σχετικές σελίδες
 
 [Home](EL-Home) · [Getting Started](EL-Getting-Started) · [User Guide](EL-User-Guide) · [Architecture](EL-Architecture) · [Content System](EL-Content-System) · [Developer Guide](EL-Developer-Guide) · [Package & SDK](EL-Package-SDK) · [Host Services](EL-Host-Services) · [Plugin Levels](EL-Plugin-Levels) · [Theme & Localization](EL-Theme-Localization) · [Localization](EL-Localization) · [Save & Lifecycle](EL-Save-Lifecycle) · [Save System](EL-Save-System) · [Publisher Trust & Security](EL-Trust-Security) · [Security Model](EL-Security-Model) · [Build & Troubleshooting](EL-Build-Troubleshooting) · [Testing & QA](EL-Testing-QA) · [Licensing & Publishing](EL-Licensing-Publishing) · [FAQ](EL-FAQ) · [Version 0.7.0](EL-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Developer-Guide) · [🌐](Languages)

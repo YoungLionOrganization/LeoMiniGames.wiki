@@ -1,5 +1,8 @@
 # Host Services — English — LeoMiniGames v0.7.0
 
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
+
 > **English · LeoMiniGames v0.7.0 · runtime supported**
 
 This page documents Host Services for LeoMiniGames v0.7.0. It combines operational guidance with the exact runtime and package rules that developers, publishers and maintainers need.
@@ -88,7 +91,7 @@ The game-facing service surface: theme, i18n, save, settings, audio, haptics, in
 - GameSave provides game-state persistence; GameSettings is preference-only.
 - GameAudio/Haptics fail safely when a backend/capability is unavailable.
 - GameInput centralizes actions and physical keyboard handling.
-- GameLifecycle provides pause/resume/background/foreground/save/close boundaries.
+- `Lifecycle` provides pause/resume/background/foreground/save/close boundaries.
 - GameResources and GameLogger are package-scoped.
 
 

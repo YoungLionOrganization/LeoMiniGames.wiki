@@ -1,6 +1,7 @@
 # Package & SDK — Suomi — LeoMiniGames v0.7.0
 
-> **Suomi · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Tämä sivu dokumentoi Package & SDK-aiheen LeoMiniGames v0.7.0:ssa yksityiskohtaisesti ja yhdistää käytännön vaiheet tarkkoihin runtime- ja pakettisääntöihin.
 
@@ -10,9 +11,19 @@ Pääperiaate on säilyttää tuettu legacy-sisältö ja käyttää uudessa sis�
 
 Ennen muutoksen valmistumista tarkista runtime-käytös, resurssit, lokalisointi, persistence, lifecycle, input, audio ja asiaankuuluva desktop/mobile-paketointi.
 
-## Laajuus ja tarkoitus
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Lokalisoitu sopimusyhteenveto
 
-RCC v1 package layout, manifest metadata, optional modern fields, resource namespace and SDK-facing authoring rules.
+v0.7.0:ssa tuetut v0.5/v0.6 RCC -paketit pysyvät kelvollisina ilman `api_version`-kenttää; modernit paketit neuvottelevat `api_version`- ja `required_capabilities`-arvot. Uudet RCC-paketit käyttävät sisäistä `/`-prefiksiä ja host mounttaa ne polkuun `qrc:/mods/<id>/`; historiallinen `/mods/<id>`-rakenne hyväksytään vain, kun namespace pysyy kokonaan paketin sisällä. Ulkoinen QML suoritetaan erillisessä `QQmlEngine`-instanssissa game-scoped facadejen kautta; tämä vähentää oikeuksia mutta ei ole process sandbox. Pysyvä pelitila kuuluu `GameSave`en, asetukset `GameSettings`iin, ja Official/Verified/Native-L3 trust tulee auktoritatiivisesta YoungLion metadatasta, ei `manifest.json`ista. Audio ja haptics ovat valinnaisia capabilities ja niiden on epäonnistuttava turvallisesti.
+
+## Julkaisu- ja QA-vaatimukset
+
+Ennen julkaisua tarkista QML/resources, `save → disk → reload → restore`, background/foreground ja välitön sulkeminen tärkeän toiminnon jälkeen, runtime-kielen/teeman vaihto, placeholder parity, desktop mouse/keyboard ja mobile touch/safe-area, audio/haptics fallback, RCC namespace ja trust metadata. CI, staattiset validatorit, simulatorit ja cross-buildit ovat näyttöä, mutta eivät korvaa oikean laitteen QA:ta.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -111,3 +122,9 @@ rcc -binary mod.qrc -o <id>-<version>.rcc
 ## Liittyvät sivut
 
 [Home](FI-Home) · [Getting Started](FI-Getting-Started) · [User Guide](FI-User-Guide) · [Architecture](FI-Architecture) · [Content System](FI-Content-System) · [Developer Guide](FI-Developer-Guide) · [Package & SDK](FI-Package-SDK) · [Host Services](FI-Host-Services) · [Plugin Levels](FI-Plugin-Levels) · [Theme & Localization](FI-Theme-Localization) · [Localization](FI-Localization) · [Save & Lifecycle](FI-Save-Lifecycle) · [Save System](FI-Save-System) · [Publisher Trust & Security](FI-Trust-Security) · [Security Model](FI-Security-Model) · [Build & Troubleshooting](FI-Build-Troubleshooting) · [Testing & QA](FI-Testing-QA) · [Licensing & Publishing](FI-Licensing-Publishing) · [FAQ](FI-FAQ) · [Version 0.7.0](FI-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Package-SDK) · [🌐](Languages)

@@ -1,6 +1,7 @@
 # Testing & QA — Slovenčina — LeoMiniGames v0.7.0
 
-> **Slovenčina · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Táto stránka podrobne dokumentuje Testing & QA pre LeoMiniGames v0.7.0 a spája praktické kroky s presnými pravidlami runtime a balíkov.
 
@@ -10,9 +11,19 @@ Hlavným princípom je zachovať podporovaný legacy obsah a pri novom obsahu po
 
 Pred dokončením zmeny overte runtime správanie, zdroje, lokalizáciu, persistence, lifecycle, input, audio a príslušné desktop/mobile balenie.
 
-## Rozsah a účel
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Lokalizované zhrnutie kontraktu
 
-Developer, adversarial Bug Hunter and multi-platform Gamer/QA verification across static checks, runtime, persistence, packaging and player experience.
+Vo v0.7.0 zostávajú podporované balíky RCC v0.5/v0.6 platné aj bez `api_version`; moderné balíky vyjednávajú `api_version` a `required_capabilities`. Nové RCC používajú interný prefix `/` a host ich mountuje pod `qrc:/mods/<id>/`; historický layout `/mods/<id>` sa prijíma iba vtedy, keď je namespace úplne uzavretý v balíku. Externý QML beží v samostatnom `QQmlEngine` s game-scoped facades; znižuje to oprávnenia, ale nejde o process sandbox. Trvalý stav patrí do `GameSave`, preferencie do `GameSettings` a dôvera Official/Verified/Native-L3 pochádza z autoritatívnych YoungLion metadata, nie z `manifest.json`. Audio a haptics sú voliteľné capabilities a musia zlyhať bezpečne.
+
+## Požiadavky na release a QA
+
+Pred publikovaním overte QML/resources, `save → disk → reload → restore`, background/foreground a okamžité zatvorenie po dôležitej akcii, runtime zmenu jazyka/témy, placeholder parity, desktop mouse/keyboard a mobile touch/safe-area, fallback audio/haptics, RCC namespace a trust metadata. CI, statické validátory, simulátory a cross-buildy sú dôkazom, ale nenahrádzajú QA na reálnom zariadení.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -101,3 +112,9 @@ Developer -> Analyst/Bug Hunter -> Fix -> Gamer/QA
 ## Súvisiace stránky
 
 [Home](SK-Home) · [Getting Started](SK-Getting-Started) · [User Guide](SK-User-Guide) · [Architecture](SK-Architecture) · [Content System](SK-Content-System) · [Developer Guide](SK-Developer-Guide) · [Package & SDK](SK-Package-SDK) · [Host Services](SK-Host-Services) · [Plugin Levels](SK-Plugin-Levels) · [Theme & Localization](SK-Theme-Localization) · [Localization](SK-Localization) · [Save & Lifecycle](SK-Save-Lifecycle) · [Save System](SK-Save-System) · [Publisher Trust & Security](SK-Trust-Security) · [Security Model](SK-Security-Model) · [Build & Troubleshooting](SK-Build-Troubleshooting) · [Testing & QA](SK-Testing-QA) · [Licensing & Publishing](SK-Licensing-Publishing) · [FAQ](SK-FAQ) · [Version 0.7.0](SK-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Testing-QA) · [🌐](Languages)

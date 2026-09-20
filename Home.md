@@ -1,18 +1,23 @@
 # LeoMiniGames Wiki — v0.7.0
 
-This wiki documents the **LeoMiniGames v0.7.0** application/runtime, package SDK, host services, compatibility model, theme/i18n, save/lifecycle, security/trust, build/release and QA contracts.
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
 
-Every configured documentation language now has a **20-page expanded set** rather than a Home-only or summary-only stub. Runtime support and documentation availability are deliberately separated.
+This wiki is audited against **LeoMiniGames v0.7.0** source snapshot [`f340c22db5ba`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a). It covers application use, architecture, RCC/package development, host APIs, themes/i18n, save/lifecycle, trust/security, build/release, testing and publishing.
 
 - [Choose a language](Languages)
-- [Open the documentation map](Documentation-Map)
-- [English canonical developer reference](EN-Developer-Guide)
-- [Version 0.7.0 scope](EN-Version-0.7.0)
+- [Documentation map](Documentation-Map)
+- [Source audit and corrected inconsistencies](Source-Audit)
+- [Translation quality/status](Translation-Quality)
+- [English canonical API index](EN-API-Index)
+- [Manifest reference](EN-Manifest-Reference)
 
 ## Coverage
 
-- **23** languages are present in the v0.7.0 application locale tree.
-- **18** additional languages have complete wiki documentation but are explicitly marked as planned for application/runtime support.
-- **820** localized core pages are required by the validator.
+- **23** languages are exposed by the v0.7.0 application runtime.
+- **18** additional documentation languages are prepared but explicitly marked as application support planned, not v0.7.0 runtime support.
+- Every configured language has the same **20-page core information architecture**.
+- Non-English documentation is a **complete draft**, not a claim of native-speaker certification.
 
-The repository source remains authoritative for exact API names, manifest keys, file formats, licensing text and security/trust semantics.
+## Source-of-truth rule
+
+For API names, manifest/schema fields, resource paths, build constants, legal text and trust/security semantics, the pinned repository source wins over prose translations. Repository mismatches found during audit are documented rather than hidden.

@@ -1,6 +1,7 @@
 # Package & SDK — Bahasa Melayu — LeoMiniGames v0.7.0
 
-> **Bahasa Melayu · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Halaman ini mendokumenkan Package & SDK untuk LeoMiniGames v0.7.0 secara terperinci serta menggabungkan langkah praktikal dengan peraturan runtime dan pakej yang tepat.
 
@@ -10,9 +11,19 @@ Prinsip utama ialah mengekalkan kandungan legacy yang disokong sambil menggunaka
 
 Sebelum perubahan dianggap selesai, semak tingkah laku runtime, resources, localization, persistence, lifecycle, input, audio dan laluan packaging desktop/mobile berkaitan.
 
-## Skop dan tujuan
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Ringkasan kontrak setempat
 
-RCC v1 package layout, manifest metadata, optional modern fields, resource namespace and SDK-facing authoring rules.
+Dalam v0.7.0, pakej RCC v0.5/v0.6 yang disokong kekal sah walaupun tanpa `api_version`; pakej moden merunding `api_version` dan `required_capabilities`. RCC baharu menggunakan prefix dalaman `/` dan host memasangnya di `qrc:/mods/<id>/`; susun atur sejarah `/mods/<id>` hanya diterima jika namespace kekal sepenuhnya dalam pakej. QML luaran berjalan dalam `QQmlEngine` berasingan dengan facade khusus permainan; ini mengurangkan keistimewaan tetapi bukan process sandbox. Keadaan permainan kekal menggunakan `GameSave`, pilihan menggunakan `GameSettings`, dan trust Official/Verified/Native-L3 datang daripada metadata YoungLion yang berautoriti, bukan `manifest.json`. Audio dan haptics ialah capability pilihan dan mesti gagal dengan selamat.
+
+## Jangkaan release dan QA
+
+Sebelum penerbitan, sahkan QML/resources, `save → disk → reload → restore`, background/foreground dan penutupan segera selepas tindakan penting, pertukaran bahasa/tema semasa runtime, placeholder parity, desktop mouse/keyboard dan mobile touch/safe-area, fallback audio/haptics, RCC namespace dan trust metadata. CI, validator statik, simulator dan cross-build ialah bukti tetapi tidak menggantikan QA pada peranti sebenar.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -111,3 +122,9 @@ rcc -binary mod.qrc -o <id>-<version>.rcc
 ## Halaman berkaitan
 
 [Home](MS-Home) · [Getting Started](MS-Getting-Started) · [User Guide](MS-User-Guide) · [Architecture](MS-Architecture) · [Content System](MS-Content-System) · [Developer Guide](MS-Developer-Guide) · [Package & SDK](MS-Package-SDK) · [Host Services](MS-Host-Services) · [Plugin Levels](MS-Plugin-Levels) · [Theme & Localization](MS-Theme-Localization) · [Localization](MS-Localization) · [Save & Lifecycle](MS-Save-Lifecycle) · [Save System](MS-Save-System) · [Publisher Trust & Security](MS-Trust-Security) · [Security Model](MS-Security-Model) · [Build & Troubleshooting](MS-Build-Troubleshooting) · [Testing & QA](MS-Testing-QA) · [Licensing & Publishing](MS-Licensing-Publishing) · [FAQ](MS-FAQ) · [Version 0.7.0](MS-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Package-SDK) · [🌐](Languages)

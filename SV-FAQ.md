@@ -1,6 +1,7 @@
 # FAQ — LeoMiniGames v0.7.0
 
-> **Svenska · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 Den här sidan dokumenterar FAQ för LeoMiniGames v0.7.0 i detalj. Praktiska steg för användare, utvecklare, publicerare och underhållare kombineras med exakta runtime- och paketregler.
 
@@ -35,6 +36,21 @@ FAQ:n besvarar vanliga frågor om kompatibilitet, saves, teman, trust, audio, pa
 - [Användarguide](SV-User-Guide)
 - [Utvecklarguide](SV-Developer-Guide)
 - [Build och felsökning](SV-Build-Troubleshooting)
+
+
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Lokaliserad kontraktssammanfattning
+
+I v0.7.0 förblir stödda v0.5/v0.6-RCC-paket giltiga även utan `api_version`; moderna paket förhandlar `api_version` och `required_capabilities`. Nya RCC-paket använder intern prefix `/` och monteras under `qrc:/mods/<id>/`; den historiska layouten `/mods/<id>` accepteras bara när namespace är helt inneslutet. Extern QML körs i en separat `QQmlEngine` med spelspecifika facades; detta minskar privilegier men är inte en process-sandbox. Beständigt spelläge hör hemma i `GameSave`, preferenser i `GameSettings`, och Official/Verified/Native-L3-förtroende kommer från auktoritativa YoungLion-metadata, inte från `manifest.json`. Audio och haptics är valfria capabilities och ska kunna fallera säkert.
+
+## Release- och QA-förväntningar
+
+Före publicering ska QML-parsning och resurser, `save → disk → reload → restore`, background/foreground och omedelbar stängning efter viktiga åtgärder, språk-/temabyte i runtime, placeholder-paritet, desktop-mus/tangentbord och mobil touch/safe-area, audio/haptics-fallback, RCC-namespace och trust metadata verifieras. CI, statiska validatorer, simulatorer och cross-builds är bevis men ersätter inte QA på riktig hårdvara.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -117,3 +133,9 @@ Short answers to recurring questions about packages, levels, save/settings, them
 ## Relaterade sidor
 
 [Home](SV-Home) · [Getting Started](SV-Getting-Started) · [User Guide](SV-User-Guide) · [Architecture](SV-Architecture) · [Content System](SV-Content-System) · [Developer Guide](SV-Developer-Guide) · [Package & SDK](SV-Package-SDK) · [Host Services](SV-Host-Services) · [Plugin Levels](SV-Plugin-Levels) · [Theme & Localization](SV-Theme-Localization) · [Localization](SV-Localization) · [Save & Lifecycle](SV-Save-Lifecycle) · [Save System](SV-Save-System) · [Publisher Trust & Security](SV-Trust-Security) · [Security Model](SV-Security-Model) · [Build & Troubleshooting](SV-Build-Troubleshooting) · [Testing & QA](SV-Testing-QA) · [Licensing & Publishing](SV-Licensing-Publishing) · [FAQ](SV-FAQ) · [Version 0.7.0](SV-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-FAQ) · [🌐](Languages)

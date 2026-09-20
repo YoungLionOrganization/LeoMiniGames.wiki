@@ -1,6 +1,7 @@
 # Theme & Localization — Norsk bokmål — LeoMiniGames v0.7.0
 
-> **Norsk bokmål · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 Denne siden dokumenterer Theme & Localization for LeoMiniGames v0.7.0 i detalj og kombinerer praktiske trinn med nøyaktige runtime- og pakkeregler.
 
@@ -10,9 +11,19 @@ Hovedregelen er å bevare støttet legacy-innhold samtidig som nytt innhold bruk
 
 Før en endring regnes som ferdig, må runtime-adferd, ressurser, lokalisering, persistence, lifecycle, input, audio og relevant desktop/mobile-pakking valideres.
 
-## Omfang og formål
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## Lokalisert kontraktsammendrag
 
-Combined authoring rules for semantic theme tokens, runtime theme changes, translation files, locale fallback and layout resilience.
+I v0.7.0 forblir støttede v0.5/v0.6 RCC-pakker gyldige uten `api_version`; moderne pakker forhandler `api_version` og `required_capabilities`. Nye RCC-pakker bruker internt prefiks `/` og monteres under `qrc:/mods/<id>/`; det historiske oppsettet `/mods/<id>` godtas bare når namespace er helt avgrenset i pakken. Ekstern QML kjører i en separat `QQmlEngine` med game-scoped facades; dette reduserer privilegier, men er ikke en process sandbox. Varig spilltilstand hører til `GameSave`, innstillinger til `GameSettings`, og Official/Verified/Native-L3 trust kommer fra autoritative YoungLion metadata, ikke `manifest.json`. Audio og haptics er valgfrie capabilities og må kunne feile trygt.
+
+## Krav til release og QA
+
+Før publisering må QML/resources, `save → disk → reload → restore`, background/foreground og umiddelbar lukking etter viktige handlinger, runtime språk-/temabytte, placeholder parity, desktop mouse/keyboard og mobile touch/safe-area, audio/haptics fallback, RCC namespace og trust metadata verifiseres. CI, statiske validatorer, simulatorer og cross-build er bevis, men erstatter ikke QA på ekte enheter.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -94,3 +105,9 @@ Combined authoring rules for semantic theme tokens, runtime theme changes, trans
 ## Relaterte sider
 
 [Home](NB-Home) · [Getting Started](NB-Getting-Started) · [User Guide](NB-User-Guide) · [Architecture](NB-Architecture) · [Content System](NB-Content-System) · [Developer Guide](NB-Developer-Guide) · [Package & SDK](NB-Package-SDK) · [Host Services](NB-Host-Services) · [Plugin Levels](NB-Plugin-Levels) · [Theme & Localization](NB-Theme-Localization) · [Localization](NB-Localization) · [Save & Lifecycle](NB-Save-Lifecycle) · [Save System](NB-Save-System) · [Publisher Trust & Security](NB-Trust-Security) · [Security Model](NB-Security-Model) · [Build & Troubleshooting](NB-Build-Troubleshooting) · [Testing & QA](NB-Testing-QA) · [Licensing & Publishing](NB-Licensing-Publishing) · [FAQ](NB-FAQ) · [Version 0.7.0](NB-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Theme-Localization) · [🌐](Languages)

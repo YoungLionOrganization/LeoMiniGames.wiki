@@ -1,6 +1,7 @@
 # Save System — ไทย — LeoMiniGames v0.7.0
 
-> **ไทย · LeoMiniGames v0.7.0 · documentation complete / app language planned**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: planned-not-v0.7.0 -->
 
 หน้านี้อธิบาย Save System สำหรับ LeoMiniGames v0.7.0 อย่างละเอียด โดยรวมขั้นตอนการใช้งานจริงเข้ากับกฎ runtime และ package ที่ชัดเจน
 
@@ -10,9 +11,19 @@
 
 ก่อนถือว่าการเปลี่ยนแปลงเสร็จสมบูรณ์ ให้ตรวจสอบพฤติกรรม runtime, resources, localization, persistence, lifecycle, input, audio และเส้นทาง packaging desktop/mobile ที่เกี่ยวข้อง
 
-## ขอบเขตและวัตถุประสงค์
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## สรุปสัญญาฉบับแปล
 
-The .lmgsave binary contract, CBOR payload, SHA-256 integrity, QSaveFile atomic commit, backup behavior and schema migration chain.
+ใน v0.7.0 แพ็กเกจ RCC v0.5/v0.6 ที่รองรับยังใช้งานได้แม้ไม่มี `api_version`; แพ็กเกจสมัยใหม่เจรจา `api_version` และ `required_capabilities` แพ็กเกจ RCC ใหม่ใช้ prefix ภายใน `/` และ host mount ไว้ใต้ `qrc:/mods/<id>/`; layout แบบเดิม `/mods/<id>` จะยอมรับเฉพาะเมื่อ namespace ถูกจำกัดอยู่ในแพ็กเกจทั้งหมด QML ภายนอกทำงานใน `QQmlEngine` แยกต่างหากผ่าน game-scoped facade ซึ่งช่วยลดสิทธิ์แต่ไม่ใช่ process sandbox สถานะเกมถาวรใช้ `GameSave`, การตั้งค่าใช้ `GameSettings`, และ trust แบบ Official/Verified/Native-L3 ต้องมาจาก metadata YoungLion ที่มีอำนาจ ไม่ใช่ `manifest.json` Audio และ haptics เป็น capability ทางเลือกและต้องล้มเหลวอย่างปลอดภัย
+
+## ข้อกำหนดด้าน release และ QA
+
+ก่อนเผยแพร่ให้ตรวจ QML/resources, `save → disk → reload → restore`, background/foreground และการปิดทันทีหลังการกระทำสำคัญ, การเปลี่ยนภาษา/ธีมระหว่าง runtime, placeholder parity, desktop mouse/keyboard และ mobile touch/safe-area, fallback ของ audio/haptics, RCC namespace และ trust metadata ผล CI, static validator, simulator และ cross-build เป็นหลักฐาน แต่ไม่แทน QA บนอุปกรณ์จริง
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -100,3 +111,9 @@ The .lmgsave binary contract, CBOR payload, SHA-256 integrity, QSaveFile atomic 
 ## หน้าที่เกี่ยวข้อง
 
 [Home](TH-Home) · [Getting Started](TH-Getting-Started) · [User Guide](TH-User-Guide) · [Architecture](TH-Architecture) · [Content System](TH-Content-System) · [Developer Guide](TH-Developer-Guide) · [Package & SDK](TH-Package-SDK) · [Host Services](TH-Host-Services) · [Plugin Levels](TH-Plugin-Levels) · [Theme & Localization](TH-Theme-Localization) · [Localization](TH-Localization) · [Save & Lifecycle](TH-Save-Lifecycle) · [Save System](TH-Save-System) · [Publisher Trust & Security](TH-Trust-Security) · [Security Model](TH-Security-Model) · [Build & Troubleshooting](TH-Build-Troubleshooting) · [Testing & QA](TH-Testing-QA) · [Licensing & Publishing](TH-Licensing-Publishing) · [FAQ](TH-FAQ) · [Version 0.7.0](TH-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Save-System) · [🌐](Languages)

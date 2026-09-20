@@ -1,6 +1,7 @@
 # Save System — 한국어 — LeoMiniGames v0.7.0
 
-> **한국어 · LeoMiniGames v0.7.0 · runtime supported**
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+<!-- runtime-support: v0.7.0 -->
 
 이 페이지는 LeoMiniGames v0.7.0의 Save System을 자세히 설명합니다. 사용자, 개발자, 퍼블리셔, 유지보수자를 위한 실전 단계와 정확한 runtime/패키지 규칙을 함께 제공합니다.
 
@@ -10,9 +11,19 @@ v0.7.0의 핵심 원칙은 지원되는 legacy 콘텐츠를 깨뜨리지 않으�
 
 변경을 완료하기 전에 runtime 동작, resources, localization, persistence, lifecycle, input, audio 및 관련 desktop/mobile packaging 경로를 검증해야 합니다.
 
-## 범위와 목적
+<!-- LMG-WIKI-LOCALIZED-CONTRACT-V4 -->
+## 현지화된 계약 요약
 
-The .lmgsave binary contract, CBOR payload, SHA-256 integrity, QSaveFile atomic commit, backup behavior and schema migration chain.
+v0.7.0에서 지원되는 v0.5/v0.6 RCC 패키지는 `api_version`이 없어도 유효하며, modern 패키지는 `api_version`과 `required_capabilities`를 협상합니다. 새 RCC는 내부 prefix `/`를 사용하고 host가 `qrc:/mods/<id>/` 아래에 mount합니다. 역사적인 `/mods/<id>` layout은 namespace가 패키지 내부에 완전히 제한될 때만 호환 경로로 허용됩니다. 외부 QML은 별도의 `QQmlEngine`과 game-scoped facade에서 실행되어 권한을 줄이지만 process sandbox는 아닙니다. 영구 game state는 `GameSave`, preferences는 `GameSettings`를 사용합니다. Official/Verified/Native-L3 trust는 `manifest.json`으로 만들 수 없으며 권위 있는 YoungLion metadata에서 와야 합니다. Audio와 haptics는 optional capability이며 실패 시 안전하게 비활성화되어야 합니다.
+
+## 릴리스 및 QA 요구사항
+
+배포 전 QML parsing/resource, `save → disk → reload → restore`, background/foreground 및 중요한 작업 직후 종료, runtime 언어/테마 변경, placeholder parity, desktop mouse/keyboard와 mobile touch/safe-area, audio/haptics fallback, RCC namespace와 trust metadata를 검증해야 합니다. CI, static validator, simulator, cross-build는 증거이지만 실제 기기 QA를 대체하지 않습니다.
+
+<!-- translation-status: complete-draft; native-review: recommended; identifiers: canonical -->
+
+<details>
+<summary>EN · API / ABI / manifest</summary>
 
 <!-- LMG-WIKI-EXPANDED-V3 -->
 
@@ -100,3 +111,9 @@ The .lmgsave binary contract, CBOR payload, SHA-256 integrity, QSaveFile atomic 
 ## 관련 페이지
 
 [Home](KO-Home) · [Getting Started](KO-Getting-Started) · [User Guide](KO-User-Guide) · [Architecture](KO-Architecture) · [Content System](KO-Content-System) · [Developer Guide](KO-Developer-Guide) · [Package & SDK](KO-Package-SDK) · [Host Services](KO-Host-Services) · [Plugin Levels](KO-Plugin-Levels) · [Theme & Localization](KO-Theme-Localization) · [Localization](KO-Localization) · [Save & Lifecycle](KO-Save-Lifecycle) · [Save System](KO-Save-System) · [Publisher Trust & Security](KO-Trust-Security) · [Security Model](KO-Security-Model) · [Build & Troubleshooting](KO-Build-Troubleshooting) · [Testing & QA](KO-Testing-QA) · [Licensing & Publishing](KO-Licensing-Publishing) · [FAQ](KO-FAQ) · [Version 0.7.0](KO-Version-0.7.0)
+
+</details>
+
+---
+
+[`source`](https://github.com/YoungLionOrganization/LeoMiniGames/commit/f340c22db5bab6b6a3a99d58b891294adec5d15a) · [EN](EN-Save-System) · [🌐](Languages)

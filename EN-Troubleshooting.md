@@ -1,46 +1,47 @@
-<!-- LMG-WIKI: v0.7.0 | locale=EN | page=Troubleshooting -->
-> **LeoMiniGames Wiki · v0.7.0** · [EN Home](EN-Home) · [Languages](Languages) · [v0.7.0](EN-Version-0.7.0)
+# Troubleshooting — LeoMiniGames v0.7.0
 
-# Troubleshooting
+<!-- LMG-WIKI-MANAGED: v5 | SOURCE-SNAPSHOT: f340c22db5bab6b6a3a99d58b891294adec5d15a -->
+
+Troubleshooting should start by identifying **which boundary failed**: build/configuration, RCC packaging, QML runtime, capability negotiation, persistence, theme/i18n, audio/input, catalog/download or publisher trust.
 
 ## Package does not load
 
-Check, in order:
+Check `manifest.json` parse, `id`, `entry`, `package_format`, RCC resource listing and namespace. For a new package, internal prefix should be `/`; a legacy `/mods/<id>` RCC must be fully namespace-contained. An unknown hard `required_capabilities` entry can make a modern package incompatible by design.
 
-1. `manifest.json` parses;
-2. package ID matches the expected mount namespace;
-3. `Main.qml` or declared entry exists;
-4. RCC prefix is `/` for new content, or a contained legacy `/mods/<id>` prefix;
-5. QML imports are public/available;
-6. no missing QRC alias/resource;
-7. Developer Lab diagnostics show no parse/runtime error.
+## “Works in source tree, missing in package”
 
-## “Works on PC, not Android”
+A filesystem asset existing beside QML is not evidence it is in the RCC/QRC. Inspect the actual built package and verify every case-sensitive resource alias referenced at runtime.
 
-Audit resource URLs, filename case, audio backend assumptions, touch input, safe-area layout and lifecycle/background behavior. Desktop filesystem paths must not be used as a substitute for packaged resources.
+## QML runtime errors
 
-## Save is missing progress
+Treat invalid property/signal names, missing imports/resources, component creation errors and binding/layout loops as runtime failures even when CMake compiles. Use `GameLogger`/diagnostics with file/line/source context. Do not suppress a component-load error by falling back to an unrelated screen and calling the package healthy.
 
-List every persistent field and verify the full chain:
+## Save disappears
 
-```text
-state → GameSave.set → save → disk → reload → load → restored state
-```
+Separate preference storage from `GameSave`. Verify activation uses the intended game ID/version/save schema; exercise save → disk → unload → load → restore. Test immediate close/background after the state change. For old saves, verify every migration step exists.
 
-Then test app background/close immediately after an important action.
+## Language issue
 
-## Translation falls back unexpectedly
+The v0.7 runtime exposes 23 application languages. English uses source strings; 22 non-English JSON resources are bundled in QRC. A selector entry, a repository JSON file and a complete translation are three different facts. Check QRC inclusion, placeholder parity, empty/non-string values and live `languageChanged`/retranslate behavior.
 
-Verify locale key parity, normalized locale code, package default locale and initialization timing. Do not leave an empty translation value as a “translated” key.
+## Theme issue
 
-## Theme looks wrong
+Verify semantic alias/surface names and fallback. External RCC games must not import the application's private QML module. Keep gameplay rules out of theme values.
 
-Check semantic alias usage, fallback behavior and whether the game hardcoded colors/metrics that should come from `GameTheme`.
+## Audio/haptics issue
 
-## First click/tap is ignored
+Qt Multimedia is optional. A missing backend/resource should degrade safely. On mobile, verify the resource URL/backing package on the real target rather than assuming a desktop filesystem path exists. Haptics may be unsupported and should no-op.
 
-Look for transition/input gates, focus changes, overlapping MouseAreas/handlers and state conditions that consume the first event.
+## Build mismatch
 
-## CI passes but runtime fails
+The root build source currently requires **CMake 3.21+**, C++20 and Qt 6.5+. `docs/BUILDING.md` says 3.24+; that is a documentation mismatch, not the root CMake floor. Android source sets min SDK 28 and target/compile SDK 36. Current CI Apple notes distinguish arm64 device from x86_64 simulator and do not claim arm64-simulator support for the current Qt lane.
 
-Static validation is not physical-device QA. Reproduce in the actual runtime/toolchain and capture QML diagnostics.
+## Trust/badge mismatch
+
+Do not debug Official/Verified/Native-L3 by changing `manifest.json`. Trust comes from authoritative catalog/account/review metadata. Custom catalogs/local manifests cannot mint YoungLion trust.
+
+## Evidence to attach to a bug report
+
+Include app version, platform/CPU, package ID/version/source type, exact action sequence, diagnostics and whether the issue reproduces after a clean restart. Remove tokens, API keys, authorization headers and private save/account data.
+
+See [Source Audit](Source-Audit), [Support & Reporting](Support-and-Reporting) and the pinned [`SECURITY.md`](https://github.com/YoungLionOrganization/LeoMiniGames/blob/f340c22db5bab6b6a3a99d58b891294adec5d15a/SECURITY.md).
